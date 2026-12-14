@@ -1,0 +1,183 @@
+{
+  "experiment": "Exp2_GPU_DeepLearning_and_LLM_Baselines",
+  "gpu_device": "Tesla T4",
+  "full_494_comparison": [
+    {
+      "model": "M0_Raw_OCR_Original",
+      "num_evaluated": 494,
+      "wer_spaced_pct": 22.57,
+      "cer_spaced_pct": 4.21,
+      "tech_entity_preservation_pct": 96.02,
+      "latency_total_sec": 0.0,
+      "ms_per_block": 0.0,
+      "projected_minutes_full_book_11506": 0.0
+    },
+    {
+      "model": "M0b_Raw_OCR_CompoundDictExpanded",
+      "num_evaluated": 494,
+      "wer_spaced_pct": 9.16,
+      "cer_spaced_pct": 2.69,
+      "tech_entity_preservation_pct": 96.14,
+      "latency_total_sec": 0.0,
+      "ms_per_block": 0.0,
+      "projected_minutes_full_book_11506": 0.0
+    },
+    {
+      "model": "B1a_bmd1905/vietnamese-correction-v2_on_Raw",
+      "num_evaluated": 494,
+      "wer_spaced_pct": 18.08,
+      "cer_spaced_pct": 4.69,
+      "tech_entity_preservation_pct": 95.43,
+      "latency_total_sec": 205.77,
+      "ms_per_block": 416.55,
+      "projected_minutes_full_book_11506": 79.88
+    },
+    {
+      "model": "B1b_bmd1905/vietnamese-correction-v2_on_CompoundExpanded",
+      "num_evaluated": 494,
+      "wer_spaced_pct": 11.94,
+      "cer_spaced_pct": 3.66,
+      "tech_entity_preservation_pct": 95.59,
+      "latency_total_sec": 199.79,
+      "ms_per_block": 404.43,
+      "projected_minutes_full_book_11506": 77.56
+    }
+  ],
+  "fold0_99_unseen_comparison": [
+    {
+      "model": "M0_Raw_OCR_Original",
+      "num_evaluated": 99,
+      "wer_spaced_pct": 21.6,
+      "cer_spaced_pct": 4.11,
+      "tech_entity_preservation_pct": 95.53,
+      "latency_total_sec": 0.0,
+      "ms_per_block": 0.0,
+      "projected_minutes_full_book_11506": 0.0
+    },
+    {
+      "model": "M0b_Raw_OCR_CompoundDictExpanded",
+      "num_evaluated": 99,
+      "wer_spaced_pct": 9.56,
+      "cer_spaced_pct": 2.74,
+      "tech_entity_preservation_pct": 95.59,
+      "latency_total_sec": 0.0,
+      "ms_per_block": 0.0,
+      "projected_minutes_full_book_11506": 0.0
+    },
+    {
+      "model": "B1a_bmd1905/vietnamese-correction-v2_on_Raw",
+      "num_evaluated": 99,
+      "wer_spaced_pct": 17.61,
+      "cer_spaced_pct": 4.54,
+      "tech_entity_preservation_pct": 94.29,
+      "latency_total_sec": 41.24,
+      "ms_per_block": 416.55,
+      "projected_minutes_full_book_11506": 79.88
+    },
+    {
+      "model": "B1b_bmd1905/vietnamese-correction-v2_on_CompoundExpanded",
+      "num_evaluated": 99,
+      "wer_spaced_pct": 12.49,
+      "cer_spaced_pct": 3.75,
+      "tech_entity_preservation_pct": 94.41,
+      "latency_total_sec": 40.04,
+      "ms_per_block": 404.43,
+      "projected_minutes_full_book_11506": 77.56
+    },
+    {
+      "model": "B2_Qwen/Qwen2.5-3B-Instruct_ZeroShot",
+      "num_evaluated": 99,
+      "wer_spaced_pct": 16.57,
+      "cer_spaced_pct": 5.86,
+      "tech_entity_preservation_pct": 95.59,
+      "latency_total_sec": 178.38,
+      "ms_per_block": 1801.82,
+      "projected_minutes_full_book_11506": 345.53
+    },
+    {
+      "model": "B3_Qwen/Qwen2.5-3B-Instruct_3Shot_Domain",
+      "num_evaluated": 99,
+      "wer_spaced_pct": 96.9,
+      "cer_spaced_pct": 77.15,
+      "tech_entity_preservation_pct": 26.96,
+      "latency_total_sec": 234.26,
+      "ms_per_block": 2366.23,
+      "projected_minutes_full_book_11506": 453.76
+    }
+  ],
+  "qualitative_examples": [
+    {
+      "sample_idx": 127,
+      "scientific_name": "Huodendron biaristatum (W. Sm.) Rehd..",
+      "raw_ocr": "Đạimộc 6-12 m; nhánh mành, có lông mịn, rồi không lông, nhánh già đen. Lá mọc xen; phiến không lông, mỏng, to 8-17x 2, 5-6 cm, bìa có răng nhỏ, mặt trên ôliu vàng, mặt dưới ôliu, gân phụ 5-9 cặp, lồi mặt dưới; cuống dài 6-15 mm. Pháthoa 3-10 cm, không láhoa; cọng hoa 2 mm; đài có lông mịn, có 5 răng thấp; cánhhoa kết lợp, dài 6-9 mm, có lông nhung; tiểunhuy 10, dài bằng vành; noânsào và vòi có lông dày. Nang xoan, dài 4-5 mm; mảnh 3; hột dài 1, 2 mm. Rừng thưa: Tamđảo, Sapa; IV, 7-9.",
+      "truth_spaced": "đại mộc 6–12 m; nhánh mảnh, có lông mịn, rồi không lông, nhánh già đen. Lá mọc xen; phiến không lông, mỏng, to 8–17 × 2, 5–6 cm, bìa có răng nhỏ, mặt trên ô liu vàng, mặt dưới ô liu, gân phụ 5–9 cặp, lồi mặt dưới; cuống dài 6–15 mm. phát hoa 3–10 cm, không lá hoa; cọng hoa 2 mm; đài có lông mịn, có 5 răng thấp; cánh hoa kết lợp, dài 6–9 mm, có lông nhung; tiểu nhụy 10, dài bằng vành; noãn sào và vòi có lông dày. Nang xoan, dài 4–5 mm; mảnh 3; hột dài 1, 2 mm. Rừng thưa: tam đảo, sa pa; IV, 7–9.",
+      "B1_seq2seq": "Đại mộc: 6-12 m;. nhánh mành, có lông mịn, rồi không lông, nhánh già đen. Lá mọc xen;. phiến không lông, mỏng, to 8-17x 2, 5-6 cm, bìa có răng nhỏ, mặt trên ô liu vàng, mặt dưới ô liu, gân phụ 5-9 cặp, lồi mặt dưới; cuống dài 6-15 mm. Phát hoa 3-10 cm, không lá hoa; cọng hoa 2 mm;. đài có lông mịn, có 5 răng thấp; cánh hoa kết lợp, dài 6-9 mm, có lông nhung; tiểu nhuy 10, dài bằng vành;. noân sào và vòi có lông dày. Nang xoan, dài 4-5 mm;. mảnh 3;. hột dài 1, 2 mm. Rừng thưa: Tam đảo, Sa pa;. IV, 7-9.",
+      "B2_qwen_zeroshot": "Đậumộc 6-12 m; nhánh mành, có lông mịn, rồi không lông, nhánh già đen. Lá mọc xen; phiến không lông, mỏng, to 8-17 x 2, 5-6 cm, bìa có răng nhỏ, mặt trên ôliu vàng, mặt dưới ôliu, gân phụ 5-9 cặp, lồi mặt dưới; cuống dài 6-15 mm. Pháthoa 3-10 cm, không láhoa; cọng hoa 2 mm; đài có lông mịn, có 5 răng thấp; cánhhoa kết lợp, dài 6-9 mm, có lông nhung; tiểunhuy 10, dài bằng vành; noânsào và vòi có lông dày. Nang xoan, dài 4-5 mm; mảnh 3; hột dài 1, 2 mm. Rừng thưa: Tamđảo, Sapa; IV, 7-9.",
+      "B3_qwen_3shot": "nâu, gân phụ 5-6 cấp; cuống dài 2-3 cm, lá bẹ mau rụng. Phát hoa ở nách lá và ngọn; hoa to, trăng, đẹp, lạ dài 4, tròn, một có dạng cánh hoa to, trăng rồi hương, dài 5 cm; vành phủ ở 1/2 trên, tai cao 2 cm; tiểu nhụy gần giữa ống, chỉ có lông; noãn sào 2 đính phôi lồi. Nang, hột nhỏ, có cánh. Rừng thưa, 1.500 m: Sapa; VIII, 8."
+    },
+    {
+      "sample_idx": 207,
+      "scientific_name": "Ochthocharis borneensis Bl..",
+      "raw_ocr": "Tiếumộc cao 1 m; nhánh non vuôngvuông, nâu đậm. Lá có phiến mỏng, bầudục, to 4-5x 2-4, 5 cm, gân từ 5, gân tamcấp hình thang, cách nhau 2 mm, mặt trên đenđen, mặt dưới nâu; cuống dài 2-2, 5 cm. Chùm-tụtán ở nách lá; hoa có cọng 3-4 mm; hạhoa gần như không răng; cánhhoa 5, xoan dài 1, 5 mm; tiểunhụy 10, có một móng nhỏ ở đáy baophấn; đínhphôi 6, lồi. Trái tròn, to 6-7 mm, không lông; hột nhỏ, láng. Vùng Sàigòn, Giađịnh, Láithiêu, Thủdầumột.",
+      "truth_spaced": "tiểu mộc cao 1 m; nhánh non vuông vuông, nâu đậm. Lá có phiến mỏng, bầu dục, to 4-5 × 2-4, 5 cm, gân từ 5, gân tam cấp hình thang, cách nhau 2 mm, mặt trên đen đen, mặt dưới nâu; cuống dài 2-2, 5 cm. chùm tụ tán ở nách lá; hoa có cọng 3-4 mm; hạ hoa gần như không răng; cánh hoa 5, xoan dài 1, 5 mm; tiểu nhụy 10, có một móng nhỏ ở đáy bao phấn; đính phôi 6, lồi. Trái tròn, to 6-7 mm, không lông; hột nhỏ, láng. Vùng sài gòn, gia định, lái thiêu, thủ dầu một.",
+      "B1_seq2seq": "Tiếu mộc cao 1 m;. nhánh non vuông vuông, nâu đậm. Lá có phiến mỏng, bầu dục, to 4-5x 2-4, 5 cm, gân từ 5, gân tam cấp hình thang, cách nhau 2 mm, mặt trên đen đen, mặt dưới nâu; cuống dài 2-2, 5 cm. Chùm-tụ tán ở nách lá; hoa có cọng 3-4 mm;. hạ hoa gần như không răng;. cánh hoa 5, xoan dài 1, 5 mm;. tiểu nhụy 10, có một móng nhỏ ở đáy bao phấn; đính phôi 6, lồi. Trái tròn, to 6-7 mm, không lông; hột nhỏ, láng. Vùng Sài gòn, Gia định, Lái thiêu, Thủ dầu một.",
+      "B2_qwen_zeroshot": "Tiêu木 cao 1 m; nhánh non vuông vuông, nâu đậm. Lá có phiến mỏng, bầu dục, to 4-5 x 2-4,5 cm, gân từ 5, gân tam cấp hình thang, cách nhau 2 mm, mặt trên đen, mặt dưới nâu; cuống dài 2-2,5 cm. Chùm-tụ tán ở nách lá; hoa có cọng 3-4 mm; hạ hoa gần như không răng; cánh hoa 5, xoan dài 1,5 mm; nhị nhụy 10, có một móng nhỏ ở đáy baophấn; đính phôi 6, lồi. Trái tròn, to 6-7 mm, không lông; hột nhỏ, láng. Vùng Sài Gòn, Gia Định, Lâm Thieu, Thủ Dầu Một.",
+      "B3_qwen_3shot": "nâu, lông mịn; cuống dài 1, 5-2 cm, lábẹ mau rụng. Pháthoa ở nách lá và ngọn; hoa to, trăng, đẹp, lạ dài 4, tròn, một có dạng cánh hoa to, trăng rồi hương, dài 5 cm; vành phủ ở 1/2 trên, tai cao 2 cm; tiểunhuy gần giữa ống, chỉ có lông; noănsào 2 đính phôi lồi. Nang, hột nhỏ, có cánh. Rừng thưa, 1.500 m: Sapa; VIII, 8."
+    },
+    {
+      "sample_idx": 296,
+      "scientific_name": "Macropanax undulatus (G. Don) Seem..",
+      "raw_ocr": "Đạimộc cao 4-15 m. Lá mang 3-5 lá phụ bầudục thơn đến tròn dài, to 5-18x 2-6 cm, không lông, daidai, gân phụ 4-7 cặp, bìa nguyên cuống phụ 1, 5-3 cm; cuống 5-15 cm. Chùm mành cao 15-30 cm, nhánh dài 4-15 cm, mang tân; tán to 1-2, 5 cm; hoa trắng, cánhhoa 5, dài 3 6 mm; tiểunhụy 5; noănsào 2 buồng. Trái tròntròn, to 6 mm. Rừng vào 2.200 m; IX-XII, 5-6; VN ? Var. simplex Li: pháthoa mang chùm nhánh đơn, tậncùng với 1 tán; Sơnla, Nghệtĩnh, Côngtum.",
+      "truth_spaced": "đại mộc cao 4-15 m. Lá mang 3-5 lá phụ bầu dục thon đến tròn dài, to 5-18 × 2-6 cm, không lông, dày dày, gân phụ 4-7 cặp, bìa nguyên; cuống phụ 1, 5-3 cm; cuống 5-15 cm. Chùm mảnh cao 15-30 cm, nhánh dài 4-15 cm, mang tán; tán to 1-2, 5 cm; hoa trắng, cánh hoa 5, dài 3-6 mm; tiểu nhụy 5; noãn sào 2 buồng. Trái tròn tròn, to 6 mm. Rừng trên 2.200 m; IX-XII, 5-6; VN ?. Var. simplex Li: phát hoa mang chùm nhánh đơn, tận cùng với 1 tán; sơn la, nghệ tĩnh, công tum.",
+      "B1_seq2seq": "Đại mộc cao 4-15 m. Lá mang 3-5 lá phụ bầu dục thơn đến tròn dài, to 5-18x 2-6 cm, không lông, dai dai, gân phụ 4-7 cặp, bìa nguyên cuống phụ 1, 5-3 cm;. cuống: 5-15 cm. Chùm mành cao 15-30 cm, nhánh dài 4-15 cm, mang tân; tán to 1-2, 5 cm;. hoa trắng, cánh hoa 5, dài 3 6 mm; tiểu nhụy 5;. ăn nào 2 buồng. Trái tròn tròn, to 6 mm. Rừng vào 2.200 m;. IX-XII, 5-6;. VN? Var. simplex Li: phát hoa mang chùm nhánh đơn, tận cùng với 1 tán; Sơn la, Nghệ tĩnh, Công tum.",
+      "B2_qwen_zeroshot": "Đáimộc cao 4-15 m. Lá mang 3-5 lá phụ dài đến tròn, dài rộng, to 5-18 x 2-6 cm, không lông, dài dài, gân phụ 4-7 cặp, bìa nguyên cuống phụ 1,5-3 cm; cuống 5-15 cm. Chùm mành cao 15-30 cm, nhánh dài 4-15 cm, mang tán mới; tán to 1-2,5 cm; hoa trắng, cánh hoa 5, dài 3,6 mm; nhị 5; nở sai 2 buồng. Trái tròn, to 6 mm. Rừng vào 2.200 m; IX-XII, 5-6; VN ? Var. simplex Li: pháthoa mang chùm nhánh đơn, tán cùng với 1 tán; Sơn la, Nghệ tĩnh, Công tum.",
+      "B3_qwen_3shot": "lá dài 2-4 cm. Pháthoa ở nách lá và ngọn; hoa to, trăng, đẹp, lạ dài 4, tròn, một có dạng cánh hoa to, trăng rồi hương, dài 5 cm; vành phủ ở 1/2 trên, tai cao 2 cm; tiểu nhụy gần giữa ống, chỉ có lông; noănsào 2 đính phôi lồi. Nang, hột nhỏ, có cánh. Rừng thưa, 1.500 m: Sapa; VIII, 8."
+    },
+    {
+      "sample_idx": 59,
+      "scientific_name": "Ceratophyllum demersum L..",
+      "raw_ocr": "Thùysinh chìm, đaniên; nhánh mảnh. Lá 2 ở mỗi mắt, phiến lưỡngphân 3(4) lần, làm thành đọan cưngcứng, bia có răng. Hoa cô độc ở nách lá, đồngchu; láđài nhiều; vành trắng; tiểunhụy không chỉ, đến 30, thành nhiều luânsinh. Bếquà có mũi nhọn và 2 sừng dài đến 1 cm (f. demersum). Ruộng, ao, 0-1.500 m, BTN; II, 2-3. Làm mất kinh, tăng tiết mật; trị nọc bò cạp. Cỏ nầy sống trong nước song vẫn sạch, không có chuthụcvật (periphyton) (so với Utricularia, do hơn), vì có dịtác (allelopathic) chống thanhtảo và cây phụsinh; nó chứa S, có lẽ vì vậy mà có tácđộng trên.",
+      "truth_spaced": "thủy sinh chìm, đa niên; nhánh mảnh. Lá 2 ở mỗi mắt, phiến lưỡng phân 3(4) lần, làm thành đoạn cứng cứng, bìa có răng. Hoa cô độc ở nách lá, đồng chu; lá đài nhiều; vành trắng; tiểu nhụy không chỉ, đến 30, thành nhiều luân sinh. bế quả có mũi nhọn và 2 sừng dài đến 1 cm (f. demersum). Ruộng, ao, 0-1.500 m, BTN; II, 2-3. Làm mất kinh, tăng tiết mật; trị nọc bò cạp. Cỏ này sống trong nước song vẫn sạch, không có chu thực vật (periphyton) (so với Utricularia, dơ hơn), vì có dị tác (allelopathic) chống thanh tảo và cây phụ sinh; nó chứa S, có lẽ vì vậy mà có tác động trên.",
+      "B1_seq2seq": "Thùy sinh chìm, đa niên;. nhánh mảnh. Lá 2 ở mỗi mắt, phiến lưỡng phân 3 lần, làm thành đọan cưng cứng, bia có răng. Hoa cô độc ở nách lá, đồng chu; lá đài nhiều;. vành trắng;. tiểu nhụy không chỉ, đến 30, thành nhiều luân sinh. Bế quà có mũi nhọn và 2 sừng dài đến 1 cm (f. demersum). Ruộng, ao, 0-1.500 m, BTN;. II, 2-3. Làm mất kinh, tăng tiết mật; trị nọc bò cạp. Cỏ nầy sống trong nước song vẫn sạch, không có chất phục vật (periphyton) (so với Utricularia, do hơn), vì có dị tác (allelopathic) chống thanh tảo và cây phụ sinh;. nó chứa S, có lẽ vì vậy mà có tác động trên.",
+      "B2_qwen_zeroshot": "Thuỵ sinh chìm, đạn diên; nhánh mảnh. Lá 2 ở mỗi mắt, phiến lưỡng phân 3(4) lần, làm thành đọan cưng cứng, bì có răng. Hoa cô độc ở nách lá, đồng chu; lá đài nhiều; vành trắng; nhị nhụy không chỉ, đến 30, thành nhiều luân sinh. Bẹ quặ có mũi nhọn và 2 sừng dài đến 1 cm (f. demersum). Ruộng, ao, 0-1.500 m, BTN; II, 2-3. Làm mất kinh, tăng tiết mật; trị nọc bò cạp. Cỏ nầy sống trong nước song vẫn sạch, không có chủng thụ cật (periphyton) (so với Utricularia, do khác), vì có dị tác (allelopathic) chống thanh thảo và cây phụ sinh; nó chứa S, có lẽ vì vậy mà có tác động trên.",
+      "B3_qwen_3shot": "có lông, mà còn có lông trắng ở 1/2 trên. Nang, hột nhỏ, có cánh. Thụy sinh nổi, đan nổi; nhánh to."
+    },
+    {
+      "sample_idx": 267,
+      "scientific_name": "Melanorrhoea laccifera Pierre.",
+      "raw_ocr": "Đạimộc cao 25-30 m; nhánh không lông. Lá có phiến to, bàudục, 13-20x 6-10 cm, dạng lá Đào lộn hột, không lông, cuống dẹp, hơi có cánh. Chùm kép từ nách lá, có lông; đài không lông, thành chóp mau rụng; cánhhoa có lông mặt ngoài; tiểunhụy vào 30; noãnsào không lông. Quảnhâncứng tròntròn, rộng 3-4, 5 cm, có cọng vào 1, 5 cm, và cánhhoa còn lại nhỏ. Rừng thưa hay luônluôn xanh, caođộ thấp: Phúthọ, Tâyninh, Đồngnai, Sôngbé. Ở var. parvifolia Evt. lá nhỏ hơn, phiến to 4-10x 2-4 cm; rừng vào 400 m, núi Cô-ính, Phúkhánh; XI-I, 9.",
+      "truth_spaced": "đại mộc cao 25-30 m; nhánh không lông. Lá có phiến to, bầu dục, 13-20 × 6-10 cm, dạng lá Đào lộn hột, không lông, cuống dẹp, hơi có cánh. Chùm kép từ nách lá, có lông; đài không lông, thành chóp mau rụng; cánh hoa có lông mặt ngoài; tiểu nhụy vào 30; noãn sào không lông. quả nhân cứng tròn tròn, rộng 3-4, 5 cm, có cọng vào 1, 5 cm, và cánh hoa còn lại nhỏ. Rừng thưa hay luôn luôn xanh, cao độ thấp: phú thọ, tây ninh, đồng nai, sông bé. Ở var. parvifolia Evt. lá nhỏ hơn, phiến to 4-10 × 2-4 cm; rừng vào 400 m, núi Cô-inh, phú khánh; XI-I, 9.",
+      "B1_seq2seq": "Đại mộc cao 25-30 m;. nhánh không lông. Lá có phiến to, bàuục, 13-20x 6-10 cm, dạng lá Đào lộn hột, không lông, cuống dẹp, hơi có cánh. Chùm kép từ nách lá, có lông; đài không lông, thành chóp mau rụng; cánh hoa có lông mặt ngoài;. tiểu nhụy vào 30;. noãn sào không lông. Quả nhân cứng tròn tròn, rộng 3-4, 5 cm, có cọng vào 1, 5 cm, và cánh hoa còn lại nhỏ. Rừng thưa hay luôn luôn xanh, cao độ thấp: Phú thọ, Tây ninh, Đồng nai, Sông bé. Ở var. Parvifolia Evt. Lá nhỏ hơn, phiến to 4-10x 2-4 cm;. rừng vào 400 m, núi Cô-ính, Phú khánh; XI-I, 9.",
+      "B2_qwen_zeroshot": "Đậumộc cao 25-30 m; nhánh không lông. Lá có phiến to, bào dục, 13-20x 6-10 cm, dạng lá Đào lộn hột, không lông, cuống dẹp, hơi có cánh. Chùm kép từ nách lá, có lông; đài không lông, thành chóp mau rụng; cánhhoa có lông mặt ngoài; nhị nhụy vào 30; nang sao không lông. Quả cứng tròn tròn, rộng 3-4, 5 cm, có cọng vào 1, 5 cm, và cánhhoa còn lại nhỏ. Rừng thưa hay luôn luôn xanh, cao độ thấp: Phú Thọ, Tuyên Ninh, Đồng Nai, Sông Bé. Ở var. parvifolia Evt. lá nhỏ hơn, phiến to 4-10x 2-4 cm; rừng vào 400 m, núi Cô-ính, Phú Khánh; XI-I, 9.",
+      "B3_qwen_3shot": ", dài 10-15 cm; hoa to, trăng, đẹp, lạ dài 4, tròn, một có dạng cánh hoa to, trăng rồi hương, dài 5 cm; vành phủ ở 1/2 trên, tai cao 2 cm; tiểu nhụy gần giữa ống, chỉ có lông; noãn sào 2 đính phôi lồi. Nang, hột nhỏ, có cánh. Rừng thưa, 1.500 m: Sapa; VIII, 8."
+    },
+    {
+      "sample_idx": 72,
+      "scientific_name": "Beilschmiedia longepetiolata Allen.",
+      "raw_ocr": "Đạimộc đến 20 m; nhánh kịchcơm, có cạnh, đen. Lá mọc đối hay xen; phiến bầudục dài, 6-12x 3-4 cm, đầu tà, đáy từtừ hẹp lên cuống, dày, cứng, mặt trên láng, gân chánh, phụ (8-9 cập), tamcấp lồi, mặt dưới lu, bìa hơi uốn xuống; cuống 1-1, 5 cm. Chùm-tụtán ở ngọn, dài 3 cm, ít hoa, không lông; hoa vẫngvàng, phiến hoa 2, 5 mm, cọng 5 mm. Trái ừng đen, không lông, to 3x 2 cm. IV. Lăngcô, Thuàthiên, Hònbà, 1000-1500 m;",
+      "truth_spaced": "đại mộc đến 20 m; nhánh kịch cợm, có cạnh, đen. Lá mọc đối hay xen; phiến bầu dục dài, 6-12 × 3-4 cm, đầu tà, đáy từ từ hẹp lên cuống, dày, cứng, mặt trên láng, gân chánh, phụ (8-9 cặp), tam cấp lồi, mặt dưới lu, bìa hơi uốn xuống; cuống 1-1, 5 cm. chùm tụ tán ở ngọn, dài 3 cm, ít hoa, không lông; hoa vàng vàng, phiến hoa 2, 5 mm, cọng 5 mm. Trái ửng đen, không lông, to 3 × 2 cm. IV. lăng cô, thừa thiên, hòn bà, 1000-1500 m;",
+      "B1_seq2seq": "Đại mộc đến 20 m;. nhánh kịchcơm, có cạnh, đen. Lá mọc đối hay xen;. phiến bầu dục dài, 6-12x 3-4 cm, đầu tà, đáy từ từ hẹp lên cuống, dày, cứng, mặt trên láng, gân chánh, phụ (8-9 cập), tam cấp lồi, mặt dưới lu, bìa hơi uốn xuống; cuống 1-1, 5 cm. Chùm-tụ tán ở ngọn, dài 3 cm, ít hoa, không lông; Hoa vẫn vàng, phiến hoa 2, 5 mm, cọng 5 mm. Tráiừng đen, không lông, to 3x 2 cm. IV. Lăng cô, Thuà thiên, Hòn bà, 1000-1500 m;.",
+      "B2_qwen_zeroshot": "Đậumộc đến 20 m; nhánh kịchcơm, có cạnh, đen. Lá mọc đối hay xen; phiến bầudục dài, 6-12x 3-4 cm, đầu tà, đáy từtừ hẹp lên cuống, dày, cứng, mặt trên láng, gân chánh, phụ (8-9 cặp), tamcấp lồi, mặt dưới lu, bìa hơi uốn xuống; cuống 1-1, 5 cm. Chùm-tụtán ở ngọn, dài 3 cm, ít hoa, không lông; hoa vẫngvàng, phiến hoa 2, 5 mm, cọng 5 mm. Trái ừng đen, không lông, to 3x 2 cm. IV. Lăngcô, Thuàthiên, Hànbà, 1000-1500 m;",
+      "B3_qwen_3shot": "-10) cấp, gân phụ (5-6) cấp; cuống dài 2-3 cm, lá bẹ mau rụng. Phát hoa ở nách lá và ngọn; hoa to, trăng, đẹp, lạ dài 4, tròn, một có dạng cánh hoa to, trăng rồi hương, dài 5 cm; vành phủ ở 1/2 trên, tai cao 2 cm; tiểu nhụy gần giữa ống, chỉ có lông; noãn sào 2 đính phôi lồi. Nang, hột nhỏ, có cánh. Rừng thưa, 1.500 m: Sapa; VIII, 8."
+    },
+    {
+      "sample_idx": 368,
+      "scientific_name": "Salvia plebeia R.Br..",
+      "raw_ocr": "Cò nhấtniên cao 0, 5-0, 6 m, ít nhánh, nhánh có lông mịn, vuông. Lá có phiến tròndài thơn, to vào 6x 3 cm, có lông mịn, bìa có răng nhỏ, gân phụ 5-6 cặp; cuống dài 1, 5-2, 5 cm. Pháthoa ở ngọn nhánh, dài đến 10-12 cm, chụm 4-6 hoa nhỏ; đài có lông thưa và tuyến, môi trên nguyên hay có 3 răng, 2 rằng dưới to; vành tím, mỗi dưới có thuỷ giữa lôm, thuỳ cạnh tròn; tiểunhụy thụ 2. Bếquả 4, tròn depdẹp, to 1 mm, nấu, không mạng. Hàtuyên, Hàson bình, Binhtrithiên. Cây lợi tiểu, trị úng, là lợi tiểu, trị bệnh da, trị sánlái; hột trị la, kinhnguyệt quá nhiều.",
+      "truth_spaced": "Cỏ nhất niên cao 0, 5-0, 6 m, ít nhánh, nhánh có lông mịn, vuông. Lá có phiến tròn dài thon, to vào 6x 3 cm, có lông mịn, bìa có răng nhỏ, gân phụ 5-6 cặp; cuống dài 1, 5-2, 5 cm. phát hoa ở ngọn nhánh, dài đến 10-12 cm, chụm 4-6 hoa nhỏ; đài có lông thưa và tuyến, môi trên nguyên hay có 3 răng, 2 răng dưới to; vành tím, môi dưới có thùy giữa lõm, thùy cạnh tròn; tiểu nhụy thụ 2. bế quả 4, tròn dẹp dẹp, to 1 mm, nấu, không mạng. hà tuyên, hà sơn bình, bình trị thiên. Cây lợi tiểu, trị ung, là lợi tiểu, trị bệnh da, trị sán lãi; hột trị ỉa, kinh nguyệt quá nhiều.",
+      "B1_seq2seq": "Cò nhất niên cao 0, 5-0, 6 m, ít nhánh, nhánh có lông mịn, vuông. Lá có phiến tròn dài thơn, to vào 6x 3 cm, có lông mịn, bìa có răng nhỏ, gân phụ 5-6 cặp; cuống dài 1, 5-2, 5 cm. Phát hoa ở ngọn nhánh, dài đến 10-12 cm, chụm 4-6 hoa nhỏ; đài có lông thưa và tuyến, môi trên nguyên hay có 3 răng, 2 rằng dưới to; vành tím, mỗi dưới có thuỷ giữa lôm, thuỳ cạnh tròn; tiểu nhụy thụ 2. Bế quả 4, tròn depdẹp, to 1 mm, nấu, không mạng. Hà tuyên, Hàson bình, Binh trithiên. Cây lợi tiểu, trị úng, là lợi tiểu, trị bệnh da, trị sán lái; hột trị la, kinh nguyệt quá nhiều.",
+      "B2_qwen_zeroshot": "Cò nhấc năm cao 0, 5-0, 6 m, ít nhánh, nhánh có lông mịn, vuông. Lá có phiến trôn dài thon, to vào 6x 3 cm, có lông mịn, bìa có răng nhỏ, gân phụ 5-6 cặp; cuống dài 1, 5-2, 5 cm. Pháthoa ở ngọn nhánh, dài đến 10-12 cm, chụm 4-6 hoa nhỏ; đài có lông thưa và tuyến, môi trên nguyên hay có 3 răng, 2 rằng dưới to; vành tím, mỗi dưới có thuỷ giữa lôm, thuỳ cạnh tròn; nhị nhụy 2. Bếquả 4, tròn đẹp, to 1 mm, nấu, không mạng. Hàtuyên, Hàson bình, Binhtrithiên. Cây lợi tiểu, trị úng, là lợi tiểu, trị bệnh da, trị sánlái; hột trị la, kinhnguyệt quá nhiều.",
+      "B3_qwen_3shot": "ống dài 1, 5-2 cm. Hoa nhỏ, màu vàng, 4-5, tròn, dài 1, 5 cm, có lông mịn; đài 4, dài 1, 5 cm, có lông mịn, 4 lá đài; cánh hoa 4, dài 1, 5 cm, có lông mịn; noãn sào 2, dài 1, 5 cm, có lông mịn. Rễ có lông mịn. Rừng núi, 1.000 m: Lào Cai, Yên Bái."
+    },
+    {
+      "sample_idx": 21,
+      "scientific_name": "Ampelopteris prolifera (Retz.) Copel..",
+      "raw_ocr": "Cãnhành bò dài, to 4 mm, mang lá nhóm thành bụi, và thường mọc thành cây con ở nách lá phụ chốt; vày tamgiác, vàng. Cuống dài 5-20 cm, có vảy ở đáy; phiến dài đến 1 m, 1 lần kép; thứđiệp không cuống, bìa có thùy cạn, mỏng nhưng daidai, gân phụ nhiều, các gân tamcấp, thông vào nhau thành một gân giữa gân phụ. Nangquần ở chót gân phụ, không baomô; bàotử xoan, vàng lợt. Dựa suối, vùng núi, BTN.",
+      "truth_spaced": "căn hành bò dài, to 4 mm, mang lá nhóm thành bụi, và thường mọc thành cây con ở nách lá phụ chốt; vảy tam giác, vàng. Cuống dài 5-20 cm, có vảy ở đáy; phiến dài đến 1 m, 1 lần kép; thứ diệp không cuống, bìa có thùy cạn, mỏng nhưng dai dai, gân phụ nhiều, các gân tam cấp, thông vào nhau thành một gân giữa gân phụ. nang quần ở chót gân phụ, không bao mô; bào tử xoan, vàng lợt. Dựa suối, vùng núi, BTN.",
+      "B1_seq2seq": "Cãnhành bò dài, to 4 mm, mang lá nhóm thành bụi, và thường mọc thành cây con ở nách lá phụ chốt; và tam giác, vàng. Cuống dài 5-20 cm, có vảy ở đáy; phiến dài đến 1 m, 1 lần kép; thứ điệp không cuống, bìa có thùy cạn, mỏng nhưng dai dai, gân phụ nhiều, các gân tam cấp, thông vào nhau thành một gân giữa gân phụ. Nang quần ở chót gân phụ, không bao mô; bào tử xoan, vàng lợt. Dựa suối, vùng núi, BTN.",
+      "B2_qwen_zeroshot": "Cánh hành bò dài, to 4 mm, mang lá nhóm thành bụi, và thường mọc thành cây con ở nách lá phụ chốt; vày tam giác, vàng. Cuống dài 5-20 cm, có vảy ở đáy; phiến dài đến 1 m, 1 lần kép; thứ đẻ không cuống, bìa có thùy cạn, mỏng nhưng dài dai, gân phụ nhiều, các gân tam cấp, thông vào nhau thành một gân giữa gân phụ. Nang quần ở chót gân phụ, không bao mô; bào tử xoan, vàng lợt. Dựa suối, vùng núi, BTN.",
+      "B3_qwen_3shot": "phiến dài 10-20 cm, rộng 5-10 cm, có lông mịn, mặt trên xanh đậm, mặt dưới xanh nhạt, gân phụ 5-7 cặp; cuống dài 1-2 cm, lá bẹ mau rụng. Lá phụ chót xoan, dài 4-5 cm, gân phụ 4 cặp; lá bẹ cao 5-7 mm. Phát hoa ở nách lá và ngọn; hoa to, trăng, đẹp, lạ dài 4, tròn, một có dạng cánh hoa to, trăng rồi hương, dài 5 cm; vành phủ ở 1/2 trên, tai cao 2 cm; tiểu nhụy gần giữa ống, chỉ có lông; noãn sào 2 đính phôi lồi. Nang, hột nhỏ, có cánh. Rừng thưa, 1.500 m: Sapa; VIII, 8."
+    }
+  ],
+  "total_runtime_sec": 943.95
+}

@@ -1,0 +1,238 @@
+% Biên dịch: xelatex Report02PaperProposal.tex (chạy 2 lần)
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}\sloppy
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\muc}[1]{\par\smallskip\textbf{#1}\par}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries ĐỀ XUẤT BÀI BÁO TỪ LUẬN VĂN\\``XÂY DỰNG HỆ THỐNG THÔNG TIN CHO BỘ SÁCH CÂY CỎ VIỆT NAM''}\\[0.5em]
+Luận văn gốc: Nguyễn Hoàng Tiến Danh (B2205858), GVHD TS. Lưu Tiến Đạo, ThS. Phùng Thị Hằng\\
+Ngày lập: 14/12/2026
+\end{center}
+
+\section{Tóm tắt nhanh}
+Luận văn có 4 mảng có thể viết thành bài báo: (1) sửa lỗi hậu OCR, (2) chuẩn hóa chính tả lịch sử, (3) trích xuất thông tin có cấu trúc, (4) đối chiếu danh pháp với GBIF. Ngoài ra có thể viết bài dữ liệu và bài hệ thống. Bảng dưới xếp theo thứ tự ưu tiên.
+
+\begin{longtable}{L{0.5cm}L{6cm}L{2.6cm}L{2.2cm}L{3.4cm}}
+\toprule
+\textbf{\#} & \textbf{Chủ đề} & \textbf{Mức sẵn sàng} & \textbf{Thời gian} & \textbf{Cần thêm người} \\ \midrule
+1 & Sửa lỗi hậu OCR (SymSpell + N-gram) & Khoảng 70\% & 6--8 tuần & Không \\
+2 & Biến động danh pháp (CCVN với GBIF/WCVP) & Khoảng 50\% & 8--10 tuần & Chuyên gia thực vật \\
+3 & Quy trình và hệ thống tra cứu (tiếng Việt) & Khoảng 60\% & 4--6 tuần & Không \\
+4 & Chuẩn hóa chính tả lịch sử & Khoảng 40\% & 6--8 tuần & Không \\
+5 & Trích xuất thông tin có cấu trúc & Khoảng 20\% & 10--12 tuần & Người gán nhãn \\
+6 & Bài dữ liệu (data paper) & Khoảng 40\% & 8 tuần & Xin phép bản quyền \\ \bottomrule
+\end{longtable}
+
+\textbf{Đề xuất:} làm \textbf{bài 1} trước (đã có gần đủ thực nghiệm), song song chuẩn bị \textbf{bài 2} cùng cô Phùng Thị Hằng. Bài 3 viết nhanh bằng tiếng Việt để đáp ứng sản phẩm bài báo của đề tài cấp cơ sở. Mỗi bài phải có đóng góp riêng, không dùng lại cùng một bảng kết quả, để tránh trùng lặp.
+
+\section{Những điểm của luận văn cần sửa trước khi viết bài}
+\begin{enumerate}
+\item \textbf{Rò rỉ dữ liệu khi đánh giá:} từ điển Bigram xây từ chính 494 khối dùng để đo WER/CER, GridSearch cũng chạy trên cùng tập này. Con số WER 16,50\% $\rightarrow$ 6,58\% có thể bị đánh giá quá cao. Cần đo lại bằng 5-Fold, Bigram xây lại trong từng fold (script Exp1 đã có, chưa chạy).
+\item \textbf{Cách đo chưa thống nhất:} luận văn ghi 6,58\%, \texttt{evaluation\_report.txt} ghi 5,88\%, Exp2 đo ở chế độ tách từ chuẩn (OCR thô 22,57\%). Cần định nghĩa rõ một cách đo chính và báo cáo cả hai.
+\item \textbf{Thiếu so sánh và phân tích:} chưa có baseline, ablation, kiểm định thống kê, phân tích lỗi theo loại.
+\item \textbf{Tập kiểm chuẩn nhỏ (494 khối):} nên gán nhãn thêm, chọn mẫu phân tầng theo 3 tập sách, và đo độ đồng thuận giữa 2 người gán nhãn.
+\item \textbf{Phần trích xuất trường và chuẩn hóa danh pháp chưa có độ chính xác:} cần lấy mẫu để chuyên gia kiểm tra.
+\item \textbf{Tái lập:} cố định seed, lưu script và kết quả trong \texttt{experiments/}, chạy trên Colab theo quy định dự án.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{Bài 1 -- Sửa lỗi hậu OCR (ưu tiên số 1)}
+\textbf{Tên tiếng Việt:} Hiệu chỉnh lỗi hậu OCR cho văn bản thực vật học tiếng Việt lịch sử bằng SymSpell kết hợp mô hình N-gram và tri thức ngữ âm\\
+\textbf{Tên tiếng Anh:} Lightweight Domain-Adapted Post-OCR Correction for Historical Vietnamese Botanical Texts with a Leakage-Free Comparison against Neural and LLM Baselines
+
+\muc{Mục tiêu}
+Chứng minh một bộ sửa lỗi nhẹ, chạy trên CPU, khi được điều chỉnh cho đúng miền dữ liệu có thể đạt độ chính xác ngang mô hình học sâu và LLM nhưng nhanh hơn nhiều lần. Đồng thời làm rõ đóng góp của từng thành phần trong bộ sửa lỗi.
+
+\muc{Dữ liệu}
+\begin{itemize}
+\item 494 cặp (OCR, bản đúng) đã gán nhãn: \texttt{pipeline\_goc/SỬA LỖI/data/grouth\_truth.json}.
+\item Khoảng 11.000 khối chưa gán nhãn (không trùng tập đánh giá) để xây mô hình ngôn ngữ: \texttt{species\_blocks.json}.
+\item Từ điển Unigram, Bigram, danh sách từ ghép (\texttt{compounds.json}), danh sách từ giữ nguyên (\texttt{whitelist.txt}).
+\end{itemize}
+
+\muc{Việc cần làm}
+\begin{enumerate}
+\item Chạy Exp1: 5-Fold, Bigram xây lại trong mỗi fold, GridSearch lồng trên tập Val (Colab CPU).
+\item Ablation: chỉ SymSpell; + Unigram; + Bigram; + điểm ngữ âm; + từ điển chuyên ngành; + che số/đơn vị; 1 hay 2 lượt quét; + tách từ ghép.
+\item Baseline: đã có seq2seq \texttt{bmd1905} và Qwen2.5-3B (Exp2). Nên thêm: fine-tune BARTpho hoặc ViT5 trên 4 fold huấn luyện; Qwen2.5-7B few-shot; kết hợp SymSpell rồi LLM (Colab GPU).
+\item Đo: WER, CER (cả 2 chế độ), tỷ lệ giữ số liệu và tên khoa học, thời gian/khối, thời gian xử lý cả bộ sách.
+\item Kiểm định Wilcoxon, phân tích lỗi theo loại (dấu thanh, ký tự giống nhau, dính từ, lỗi thật từ).
+\item (Nên làm) gán nhãn thêm khoảng 300--500 khối, phân tầng theo 3 tập sách.
+\end{enumerate}
+
+\muc{Kết quả mong muốn}
+Bảng WER/CER trung bình $\pm$ độ lệch chuẩn qua 5 fold; bảng ablation; bảng so sánh độ chính xác -- tốc độ với các baseline; kết luận có ý nghĩa thống kê. Kết quả đã có gợi ý rằng riêng bước tách từ ghép đã giảm WER từ 22,57\% xuống 9,16\%, còn Qwen 3-shot đạt 10,42\% nhưng tốn khoảng 3,8 giây/khối.
+
+\muc{Tóm tắt (bản nháp)}
+\textit{Bộ sách Cây cỏ Việt Nam của GS. Phạm Hoàng Hộ mô tả hơn 11.000 taxon thực vật, nhưng văn bản OCR của bộ sách chứa nhiều lỗi do bản in cũ, dấu thanh tiếng Việt và lối viết dính từ đặc thù. Bài báo đề xuất một bộ hiệu chỉnh hậu OCR nhẹ, kết hợp sinh ứng viên bằng SymSpell, mô hình ngôn ngữ Bigram xây từ ngữ liệu chưa gán nhãn của chính bộ sách, điểm tương đồng ngữ âm và cơ chế bảo vệ số liệu, tên khoa học. Trên tập kiểm chuẩn [N] khối được gán nhãn thủ công, đánh giá bằng kiểm định chéo 5 phần không rò rỉ dữ liệu, phương pháp giảm WER từ [x]\% xuống [y]\% và CER từ [x]\% xuống [y]\%. Kết quả này tương đương hoặc tốt hơn mô hình seq2seq tiếng Việt và LLM 3--7 tỷ tham số, trong khi nhanh hơn khoảng [k] lần và chạy trên CPU. Phân tích ablation cho thấy việc xử lý từ viết dính và ngữ cảnh Bigram đóng góp nhiều nhất.}
+
+\muc{Nơi gửi}
+Hội nghị KSE, SoICT, RIVF, MAPR; Journal of Computer Science and Cybernetics; Tạp chí Khoa học ĐH Cần Thơ (bản tiếng Việt).
+
+% ---------------------------------------------------------------
+\section{Bài 2 -- Biến động danh pháp sau 25 năm}
+\textbf{Tên tiếng Việt:} Biến động danh pháp sau 25 năm khi đối chiếu bộ sách Cây cỏ Việt Nam với GBIF Backbone và World Checklist of Vascular Plants\\
+\textbf{Tên tiếng Anh:} Twenty-Five Years of Nomenclatural Change in An Illustrated Flora of Vietnam Revealed by Reconciliation with the GBIF Backbone and WCVP
+
+\muc{Mục tiêu}
+Định lượng mức độ thay đổi danh pháp của khoảng 11.000 taxon trong sách so với hệ thống phân loại hiện đại, và chỉ ra các khoảng trống dữ liệu phân bố tại Việt Nam trên GBIF.
+
+\muc{Dữ liệu}
+Danh pháp gốc trong sách (\texttt{03\_species\_blocks.json}), kết quả đối chiếu GBIF (\texttt{06\_species\_final.jsonl}, \texttt{enrich\_data/}), kết quả Exp3.
+
+\muc{Việc cần làm}
+\begin{enumerate}
+\item Đối chiếu thêm với WCVP/POWO hoặc World Flora Online để kiểm tra chéo GBIF (gọi API trên Colab CPU).
+\item Chuyên gia kiểm tra một mẫu ngẫu nhiên khoảng 300 trường hợp khớp tên, đặc biệt các trường hợp khớp gần đúng.
+\item Phân loại thay đổi: đổi chi, đổi tính ngữ, gộp loài (704 nhóm), tên chưa xác định (cf., aff., sp.).
+\item Phân tích theo họ, theo hệ APG IV; vẽ biểu đồ.
+\item Lập danh sách 2.396 taxon GBIF chưa ghi nhận tại Việt Nam; chuyên gia lọc ra các trường hợp đáng chú ý.
+\end{enumerate}
+
+\muc{Kết quả mong muốn}
+Thống kê đã có từ Exp3: 6.921 tên giữ nguyên, 1.913 đổi chi, 2.395 đổi tính ngữ, 64 không khớp; 704 nhóm gộp (1.536 mục trong sách). Bài cần bổ sung: độ chính xác của bước khớp tên (theo chuyên gia), mức đồng thuận GBIF -- WCVP, phân bố thay đổi theo họ, danh sách khoảng trống dữ liệu.
+
+\muc{Tóm tắt (bản nháp)}
+\textit{Các thực vật chí in là nguồn tri thức quan trọng nhưng danh pháp trong đó thay đổi theo thời gian. Chúng tôi số hóa và đối chiếu toàn bộ 11.293 mục taxon của bộ Cây cỏ Việt Nam (1999--2000) với GBIF Backbone và WCVP. Kết quả cho thấy khoảng 61\% tên được giữ nguyên, 17\% đã chuyển sang chi khác và 21\% thay đổi tính ngữ hoặc bậc dưới loài; 704 nhóm taxon trong sách đã được gộp thành một loài. Ngoài ra, 2.396 taxon được ghi nhận trong sách chưa có dữ liệu phân bố tại Việt Nam trên GBIF, tập trung ở Orchidaceae, Fabaceae và Poaceae. Kết quả cung cấp danh lục đối chiếu phục vụ cập nhật hệ thực vật Việt Nam và bổ sung dữ liệu cho GBIF.}
+
+\muc{Nơi gửi}
+Biodiversity Data Journal; Tạp chí Sinh học (Academia Journal of Biology); Plants (MDPI).
+
+% ---------------------------------------------------------------
+\section{Bài 3 -- Quy trình và hệ thống tra cứu (tiếng Việt)}
+\textbf{Tên tiếng Việt:} Quy trình số hóa, chuẩn hóa và xây dựng hệ thống tra cứu tri thức thực vật từ bộ sách Cây cỏ Việt Nam\\
+\textbf{Tên tiếng Anh:} A Digitization, Normalization and Retrieval Pipeline for Botanical Knowledge from An Illustrated Flora of Vietnam
+
+\muc{Mục tiêu}
+Trình bày toàn bộ quy trình từ ảnh sách đến hệ thống tra cứu, nhấn mạnh tính ứng dụng. Bài này đáp ứng sản phẩm bài báo của đề tài cấp cơ sở.
+
+\muc{Dữ liệu}
+Toàn bộ dữ liệu 01 $\rightarrow$ 06, kết quả so khớp số trang, cơ sở dữ liệu hệ thống web.
+
+\muc{Việc cần làm}
+\begin{enumerate}
+\item Tóm gọn pipeline, trích dẫn bài 1 cho phần sửa lỗi (không lặp lại bảng kết quả).
+\item Đưa vào cải tiến so khớp số trang: 92,03\% $\rightarrow$ 99,89\% (Exp3).
+\item Đánh giá hệ thống: thời gian phản hồi API, độ chính xác tìm kiếm trên khoảng 50 truy vấn mẫu, khảo sát người dùng nhỏ (thang SUS).
+\end{enumerate}
+
+\muc{Kết quả mong muốn}
+Sơ đồ quy trình; bảng số lượng taxon theo bậc; kết quả so khớp trang; kết quả đánh giá hệ thống.
+
+\muc{Tóm tắt (bản nháp)}
+\textit{Bài báo trình bày quy trình số hóa bộ sách Cây cỏ Việt Nam gồm nhận dạng ký tự quang học, tách khối, hiệu chỉnh lỗi chính tả, trích xuất trường mô tả, chuẩn hóa danh pháp theo GBIF và làm giàu dữ liệu từ iNaturalist, Wikipedia. Cơ sở dữ liệu thu được gồm 10.171 loài, 409 dưới loài thuộc 309 họ, kèm 60.151 ảnh; 99,89\% mục loài được liên kết với trang sách gốc. Hệ thống tra cứu cho phép tìm theo danh pháp, tên Việt, đồng danh và từ khóa mô tả, với thời gian phản hồi trung bình [x] ms.}
+
+\muc{Nơi gửi}
+Tạp chí Khoa học ĐH Cần Thơ; Kỷ yếu Hội nghị FAIR.
+
+% ---------------------------------------------------------------
+\section{Bài 4 -- Chuẩn hóa chính tả lịch sử}
+\textbf{Tên tiếng Việt:} Chuẩn hóa chính tả lịch sử trong bộ sách Cây cỏ Việt Nam bằng tách từ viết dính, ánh xạ thuật ngữ Hán--Việt cổ và địa danh hành chính cũ\\
+\textbf{Tên tiếng Anh:} Normalizing Historical Orthography in a Vietnamese Flora through Compound Splitting, Archaic Term Mapping and Toponym Resolution
+
+\muc{Mục tiêu}
+Chuyển văn phong của tác giả (``bàotử'', ``đạimộc'', ``Đànẵng'') sang tiếng Việt hiện đại để người đọc và máy tìm kiếm dùng được.
+
+\muc{Dữ liệu}
+\texttt{compounds.json}, bảng 118 thuật ngữ (phụ lục luận văn), trường phân bố trong \texttt{05\_species\_parsed\_and\_mapped.json}.
+
+\muc{Việc cần làm}
+\begin{enumerate}
+\item Xây tập đánh giá tách từ ghép; thử phát hiện từ ghép tự động (tần suất, PMI) thay cho từ điển thủ công.
+\item Xây bảng tra địa danh cũ $\rightarrow$ 63 tỉnh $\rightarrow$ 34 tỉnh hiện hành; đo tỷ lệ ánh xạ đúng.
+\item Đo ảnh hưởng của chuẩn hóa lên chất lượng tìm kiếm.
+\end{enumerate}
+
+\muc{Kết quả mong muốn}
+Precision/recall tách từ ghép, tỷ lệ ánh xạ địa danh đúng, mức cải thiện tìm kiếm.
+
+\muc{Tóm tắt (bản nháp)}
+\textit{Văn bản Cây cỏ Việt Nam sử dụng lối viết dính các từ ghép, nhiều thuật ngữ Hán--Việt cổ và địa danh hành chính trước năm 2000, gây khó khăn cho tìm kiếm và xử lý ngôn ngữ. Bài báo đề xuất quy trình chuẩn hóa gồm tách từ ghép dựa trên thống kê và từ điển, ánh xạ [n] thuật ngữ sang cách dùng hiện đại và ánh xạ địa danh sang 34 tỉnh, thành hiện hành. Phương pháp đạt F1 [x] cho tách từ ghép, ánh xạ đúng [y]\% địa danh và cải thiện [z]\% độ chính xác tìm kiếm.}
+
+\muc{Nơi gửi}
+Hội nghị FAIR; Tạp chí Khoa học ĐH Cần Thơ. Có thể gộp vào bài 1 nếu kết quả không đủ dài.
+
+% ---------------------------------------------------------------
+\section{Bài 5 -- Trích xuất thông tin có cấu trúc}
+\textbf{Tên tiếng Việt:} Trích xuất đặc điểm thực vật có cấu trúc từ mô tả tiếng Việt bằng phương pháp luật, PhoBERT và mô hình ngôn ngữ lớn\\
+\textbf{Tên tiếng Anh:} Structured Trait Extraction from Vietnamese Floristic Descriptions Using Rules, Fine-Tuned Encoders and Large Language Models
+
+\muc{Mục tiêu}
+Tách mô tả tự do thành các trường (dạng sống, thân, lá, hoa, quả, hạt, mùa hoa, sinh cảnh, phân bố, công dụng) và đo độ chính xác.
+
+\muc{Dữ liệu}
+11.431 mô tả trong \texttt{05\_species\_parsed\_and\_mapped.json}. \textbf{Phải gán nhãn mới} khoảng 300--500 loài.
+
+\muc{Việc cần làm}
+\begin{enumerate}
+\item Viết hướng dẫn gán nhãn cùng chuyên gia; 2 người gán nhãn, đo hệ số kappa.
+\item So sánh: Regex hiện có, PhoBERT gán nhãn chuỗi, LLM trích xuất JSON (Colab GPU).
+\item Mở rộng: trích số đo (chiều dài lá, chiều cao cây) thành giá trị số.
+\end{enumerate}
+
+\muc{Kết quả mong muốn}
+F1 theo từng trường; bộ dữ liệu gán nhãn công bố kèm bài. Độ phủ trường hiện tại (chưa phải độ chính xác): dạng sống 96,9\%, lá 96,3\%, sinh sản 97,0\%, phân bố 93,0\%.
+
+\muc{Tóm tắt (bản nháp)}
+\textit{Mô tả hình thái trong thực vật chí là văn bản tự do, khó truy vấn theo đặc điểm. Chúng tôi xây dựng bộ dữ liệu [N] mô tả loài tiếng Việt được gán nhãn theo [k] trường đặc điểm, và so sánh ba hướng trích xuất: luật dựa trên cấu trúc câu, mô hình PhoBERT tinh chỉnh và LLM. Kết quả F1 lần lượt đạt [a], [b], [c]. Bộ dữ liệu và mô hình được công bố để hỗ trợ nghiên cứu khai thác văn bản đa dạng sinh học tiếng Việt.}
+
+\muc{Nơi gửi}
+KSE, SoICT; Ecological Informatics (nếu kết quả tốt).
+
+% ---------------------------------------------------------------
+\section{Bài 6 -- Bài dữ liệu}
+\textbf{Tên tiếng Việt:} Phiên bản số có cấu trúc liên kết GBIF của bộ sách Cây cỏ Việt Nam và bộ dữ liệu kiểm chuẩn hậu OCR cho văn bản thực vật học tiếng Việt lịch sử\\
+\textbf{Tên tiếng Anh:} A Structured GBIF-Linked Digital Edition of An Illustrated Flora of Vietnam and a Post-OCR Benchmark for Historical Vietnamese Botanical Text
+
+\muc{Mục tiêu}
+Công bố bộ dữ liệu có cấu trúc để cộng đồng sử dụng lại.
+
+\muc{Dữ liệu}
+11.431 mục loài có trường mô tả, danh pháp đối chiếu GBIF, số trang sách; tập kiểm chuẩn hậu OCR.
+
+\muc{Việc cần làm}
+\begin{enumerate}
+\item \textbf{Làm rõ bản quyền nội dung sách} (NXB Trẻ, gia đình tác giả). Nếu không được phép, chỉ công bố phần dữ liệu suy ra: danh pháp, liên kết GBIF, số trang, trường đã chuẩn hóa ngắn.
+\item Chuyển sang chuẩn Darwin Core, viết metadata, đưa lên Zenodo hoặc GBIF IPT để có DOI.
+\item Mô tả kiểm soát chất lượng (kết quả bài 1, 2).
+\end{enumerate}
+
+\muc{Kết quả mong muốn}
+Bộ dữ liệu có DOI, bài báo mô tả dữ liệu.
+
+\muc{Tóm tắt (bản nháp)}
+\textit{Chúng tôi công bố phiên bản số có cấu trúc của bộ Cây cỏ Việt Nam gồm [N] mục taxon, mỗi mục có danh pháp gốc, tên được chấp nhận theo GBIF, đồng danh, tên Việt, các trường mô tả đã chuẩn hóa và vị trí trang sách gốc. Kèm theo là tập kiểm chuẩn [M] khối văn bản OCR được hiệu chỉnh thủ công. Dữ liệu tuân theo chuẩn Darwin Core và nguyên tắc FAIR.}
+
+\muc{Nơi gửi}
+Biodiversity Data Journal; Data in Brief.
+
+% ---------------------------------------------------------------
+\section{Việc cần làm ngay cho bài 1}
+\begin{longtable}{L{3.2cm}L{9.4cm}L{2.8cm}}
+\toprule
+\textbf{Thời gian} & \textbf{Công việc} & \textbf{Nơi chạy} \\ \midrule
+15/12 -- 21/12 & Rà lại Exp1, thống nhất cách đo; chạy Exp1 & Colab CPU \\
+22/12 -- 04/01 & Fine-tune BARTpho/ViT5, Qwen 7B, kết hợp SymSpell + LLM & Colab GPU \\
+05/01 -- 11/01 & Phân tích lỗi, kiểm định, vẽ bảng biểu & Colab CPU \\
+12/01 -- 31/01 & Viết bản thảo; gửi GVHD và anh Danh góp ý & Máy cá nhân \\
+Tháng 2 & Sửa, chọn nơi gửi, nộp bài & -- \\ \bottomrule
+\end{longtable}
+
+\textbf{Cần thống nhất trước:} thứ tự tác giả (anh Danh, GVHD, người viết), quyền sử dụng dữ liệu và mã nguồn của anh Danh.
+
+\end{document}

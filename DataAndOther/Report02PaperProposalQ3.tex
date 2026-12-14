@@ -1,0 +1,161 @@
+% Biên dịch: xelatex Report02PaperProposalQ3.tex (chạy 2 lần)
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}\sloppy
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries ĐỀ XUẤT BÀI BÁO Q3\\HẬU XỬ LÝ OCR CHO BỘ SÁCH CÂY CỎ VIỆT NAM}\\[0.5em]
+Tổng hợp từ 6 hướng bài báo đã đề xuất -- Ngày lập: 14/12/2026
+\end{center}
+
+\section{Kết luận nhanh}
+Một bài báo riêng lẻ trong 6 hướng khó đủ mạnh cho tạp chí Q3. Đề xuất \textbf{gộp thành một bài} như sau:
+\begin{itemize}
+\item \textbf{Lõi phương pháp:} bài 1 (SymSpell + N-gram + ngữ âm) và phần tách từ viết dính của bài 4.
+\item \textbf{Đóng góp dữ liệu:} phần bộ kiểm chuẩn OCR của bài 6, mở rộng lên khoảng 1.000 khối.
+\item \textbf{Chứng minh giá trị thực tế:} dùng dữ liệu của bài 3, 4, 5 để đo tác động lên các bước phía sau (trích xuất trường, ánh xạ tỉnh thành, tìm kiếm).
+\item \textbf{Không đưa vào:} hệ thống web, làm giàu ảnh, phân tích biến động danh pháp (bài 2 giữ làm bài riêng cho tạp chí sinh học).
+\end{itemize}
+
+\begin{longtable}{L{0.5cm}L{4.6cm}L{5.8cm}L{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Đề xuất cũ} & \textbf{Phần lấy vào bài Q3} & \textbf{Vai trò} \\ \midrule
+1 & Sửa lỗi hậu OCR & Toàn bộ & Phương pháp chính \\
+4 & Chuẩn hóa chính tả lịch sử & Tách từ viết dính; ánh xạ địa danh dùng để đo & Bước 1 của quy trình; đo hạ nguồn \\
+6 & Bài dữ liệu & Chỉ bộ kiểm chuẩn OCR & Đóng góp dữ liệu \\
+5 & Trích xuất đặc điểm & Độ phủ trường trước/sau sửa lỗi & Đo hạ nguồn \\
+3 & Quy trình, hệ thống & Độ chính xác tìm kiếm trước/sau & Đo hạ nguồn \\
+2 & Biến động danh pháp & Không dùng & Bài riêng \\ \bottomrule
+\end{longtable}
+
+\section{Tên bài đề xuất}
+Mỗi tên viết liền thành một câu, không dùng dấu hai chấm. Chọn tên theo kết quả thực nghiệm cuối cùng.
+
+\begin{longtable}{L{0.5cm}L{7.4cm}L{7.6cm}}
+\toprule
+\textbf{\#} & \textbf{Tiếng Việt} & \textbf{Tiếng Anh} \\ \midrule
+1 & \textbf{(Đề xuất chính)} Quy trình chuẩn hóa và hiệu chỉnh nhẹ cho bài toán sửa lỗi hậu OCR không cần văn bản tham chiếu trên bộ thực vật chí tiếng Việt lịch sử và so sánh với mô hình ngôn ngữ lớn & \textbf{(Main)} A Lightweight Normalization and Correction Pipeline for Reference-Free Post-OCR Correction of a Historical Vietnamese Flora Compared with Large Language Models \\
+2 & Hiệu chỉnh lỗi hậu OCR cho văn bản thực vật học tiếng Việt lịch sử bằng SymSpell kết hợp mô hình ngôn ngữ N-gram và tri thức ngữ âm & Domain-Adapted Post-OCR Correction of Historical Vietnamese Botanical Texts with SymSpell, N-gram Language Models and Phonetic Knowledge \\
+3 & Xây dựng bộ dữ liệu kiểm chuẩn và đánh giá các phương pháp hậu xử lý OCR nhẹ và dựa trên mô hình ngôn ngữ lớn cho bộ sách Cây cỏ Việt Nam & Building a Benchmark and Evaluating Lightweight and LLM-Based Post-OCR Correction Methods for An Illustrated Flora of Vietnam \\
+4 & Hiệu chỉnh lỗi hậu OCR lai có kiểm soát độ tin cậy kết hợp SymSpell, mô hình Bigram và mô hình ngôn ngữ lớn cho văn bản thực vật học tiếng Việt lịch sử & Confidence-Gated Hybrid Post-OCR Correction Combining SymSpell, Bigram Language Models and Large Language Models for Historical Vietnamese Botanical Texts \\
+5 & Nâng cao chất lượng trích xuất tri thức từ bộ thực vật chí tiếng Việt lịch sử nhờ hiệu chỉnh lỗi hậu OCR và chuẩn hóa chính tả & Improving Knowledge Extraction from a Historical Vietnamese Flora through Lightweight Post-OCR Correction and Orthographic Normalization \\ \bottomrule
+\end{longtable}
+
+\textbf{Cách chọn:} dùng tên 1 nếu phương pháp nhẹ ngang LLM; tên 4 nếu phương án lai H1 cho kết quả tốt nhất; tên 3 nếu bộ kiểm chuẩn là đóng góp nổi bật; tên 5 nếu tác động hạ nguồn rõ rệt.
+
+\section{Mục tiêu và câu hỏi nghiên cứu}
+\textbf{Mục tiêu:} xây dựng và đánh giá nghiêm ngặt một quy trình hậu xử lý OCR nhẹ, chạy trên CPU, cho văn bản thực vật học tiếng Việt lịch sử khi \textbf{không có văn bản tham chiếu}, và chứng minh nó có ích cho các bước xử lý phía sau.
+\begin{itemize}
+\item \textbf{RQ1:} Lỗi OCR trong loại văn bản này gồm những loại nào, chiếm tỷ lệ bao nhiêu?
+\item \textbf{RQ2:} Mỗi thành phần (tách từ dính, SymSpell, Bigram, ngữ âm, bảo vệ thực thể) đóng góp bao nhiêu?
+\item \textbf{RQ3:} So với mô hình seq2seq tiếng Việt và LLM, phương pháp nhẹ đứng ở đâu về độ chính xác, khả năng giữ số liệu/tên Latin và chi phí?
+\item \textbf{RQ4:} Sửa lỗi cải thiện trích xuất trường, ánh xạ địa danh và tìm kiếm bao nhiêu?
+\end{itemize}
+
+\section{Đóng góp và điểm mới}
+\begin{enumerate}
+\item \textbf{Bộ kiểm chuẩn mới:} khoảng 1.000 khối OCR -- bản đúng của Cây cỏ Việt Nam, 2 người gán nhãn, có phân loại lỗi.
+\item \textbf{Quy trình 2 bước:} chuẩn hóa lối viết dính rồi hiệu chỉnh bằng SymSpell + Bigram học từ chính ngữ liệu chưa gán nhãn + điểm ngữ âm + che số/đơn vị/tên Latin.
+\item \textbf{Đánh giá không rò rỉ:} 5-Fold, Bigram xây lại trong từng fold, chọn trọng số trên tập Val riêng, kiểm định thống kê.
+\item \textbf{So sánh chi phí -- độ chính xác} với seq2seq và LLM, kèm phương án lai (chỉ gọi LLM cho từ không chắc chắn).
+\item \textbf{Đo tác động hạ nguồn} lên trích xuất trường, ánh xạ tỉnh thành và tìm kiếm.
+\end{enumerate}
+
+\textbf{Khác biệt với nghiên cứu đã có:}
+\begin{itemize}
+\item Do và cộng sự (AAAI 2025) sửa OCR sách tiếng Việt cổ bằng LLM nhưng \textbf{cần ebook tham chiếu}; Cây cỏ Việt Nam không có bản tham chiếu.
+\item Nguyen Quoc Dung và cộng sự (SoICT 2019) sửa lỗi OCR chữ viết tay tiếng Việt thông thường, không thuộc văn bản chuyên ngành.
+\item Các bộ sửa chính tả tiếng Việt hiện có huấn luyện trên văn bản hiện đại, không xử lý từ viết dính, thuật ngữ cổ và tên Latin (Exp2 cho thấy \texttt{bmd1905} trên OCR thô chỉ giảm WER từ 22,57\% xuống 18,08\%).
+\end{itemize}
+
+\section{Dữ liệu}
+\begin{longtable}{L{4cm}L{6cm}L{5.6cm}}
+\toprule
+\textbf{Dữ liệu} & \textbf{Nguồn} & \textbf{Dùng để} \\ \midrule
+494 cặp OCR -- bản đúng & \texttt{pipeline\_goc/}\allowbreak\texttt{SỬA LỖI/data/}\allowbreak\texttt{grouth\_truth.json} & Kiểm chuẩn, chia 5 fold \\
+Khoảng 500 cặp gán nhãn thêm & Chọn phân tầng theo 3 tập sách & Mở rộng kiểm chuẩn \\
+Khoảng 11.000 khối chưa gán nhãn & \texttt{species\_blocks.json} (bỏ các khối thuộc tập kiểm tra) & Xây Unigram, Bigram \\
+Từ ghép, từ giữ nguyên & \texttt{compounds.json}, \texttt{whitelist.txt} & Bước chuẩn hóa, bảo vệ thực thể \\
+Mô tả đã tách trường, phân bố & \texttt{05\_species\_parsed\_}\allowbreak\texttt{and\_mapped.json} & Đo hạ nguồn \\ \bottomrule
+\end{longtable}
+
+\section{Thiết kế thực nghiệm}
+\begin{longtable}{L{1.2cm}L{9cm}L{5.4cm}}
+\toprule
+\textbf{Mã} & \textbf{Cấu hình} & \textbf{Trạng thái} \\ \midrule
+M0 & OCR thô & Có (Exp2) \\
+M1 & Chỉ tách từ viết dính & Có (Exp2) \\
+M2--M5 & SymSpell; + Bigram; + ngữ âm; + bảo vệ thực thể (đầy đủ) & Có script Exp1, chưa chạy \\
+B1 & Seq2seq tiếng Việt \texttt{bmd1905} & Có (Exp2) \\
+B2 & BARTpho hoặc ViT5 tinh chỉnh trên 4 fold (thêm dữ liệu nhiễu tổng hợp) & Cần làm (Colab GPU) \\
+B3 & Qwen2.5-3B (đã có), Qwen2.5-7B zero-shot và few-shot & 3B có; 7B cần làm \\
+H1 & Lai: phương pháp đầy đủ + LLM chỉ cho từ có điểm tin cậy thấp & Cần làm (điểm mới) \\ \bottomrule
+\end{longtable}
+
+\textbf{Chỉ số:} WER, CER (đo cả chế độ giữ từ dính và chế độ tách từ chuẩn); tỷ lệ giữ số liệu, tên Latin; tỷ lệ sửa sai (từ đúng bị sửa thành sai); thời gian/khối và thời gian xử lý cả bộ sách (11.506 khối).\\
+\textbf{Thống kê:} trung bình $\pm$ độ lệch chuẩn qua 5 fold, khoảng tin cậy 95\% bằng bootstrap, kiểm định Wilcoxon.\\
+\textbf{Hạ nguồn:} so sánh trước/sau sửa lỗi về (a) độ phủ 8 trường trích xuất, (b) tỷ lệ địa danh ánh xạ được sang tỉnh thành, (c) độ phủ khoảng 50 truy vấn thuật ngữ hình thái.
+
+\section{Việc cần làm và tiến độ}
+\begin{longtable}{L{3.2cm}L{9.2cm}L{3.2cm}}
+\toprule
+\textbf{Thời gian} & \textbf{Công việc} & \textbf{Nơi chạy} \\ \midrule
+15/12 -- 21/12/2026 & Chốt cách đo WER/CER; chạy Exp1 (M2--M5) & Colab CPU \\
+15/12 -- 10/01/2027 & Gán nhãn thêm khoảng 500 khối, 2 người, đo độ đồng thuận & Thủ công \\
+22/12 -- 10/01/2027 & B2, B3 (7B), H1 & Colab GPU \\
+11/01 -- 17/01/2027 & Chạy lại toàn bộ trên bộ kiểm chuẩn mở rộng; đo hạ nguồn & Colab CPU/GPU \\
+18/01 -- 24/01/2027 & Phân tích lỗi, kiểm định, bảng biểu & Colab CPU \\
+25/01 -- 28/02/2027 & Viết bài tiếng Anh; GVHD và anh Danh góp ý (nghỉ Tết) & Máy cá nhân \\
+Đầu 03/2027 & Nộp bài & -- \\ \bottomrule
+\end{longtable}
+
+\section{Kết quả mong muốn}
+Đây là giả thuyết cần kiểm chứng, chưa phải kết quả:
+\begin{itemize}
+\item Phương pháp đầy đủ giảm WER/CER có ý nghĩa thống kê so với OCR thô và so với chỉ tách từ dính (M1).
+\item Độ chính xác không thua đáng kể LLM 7B nhưng nhanh hơn hàng trăm lần và chạy trên CPU.
+\item Phương án lai H1 đạt độ chính xác cao nhất với chi phí thấp hơn nhiều so với gọi LLM cho mọi khối.
+\item Các bước hạ nguồn được cải thiện rõ sau sửa lỗi.
+\end{itemize}
+
+\section{Tóm tắt (bản nháp tiếng Anh)}
+\textit{OCR of historical Vietnamese scientific texts suffers from diacritic errors, archaic orthography and domain-specific vocabulary, while reference-based correction is impossible when no clean edition exists. We study this problem on ``An Illustrated Flora of Vietnam'' (Pham Hoang Ho, 1999), a three-volume flora describing more than 11,000 plant taxa. We release a benchmark of [N] manually corrected OCR blocks with an error taxonomy, and propose a lightweight two-stage pipeline: orthographic normalization of fused compound words, followed by SymSpell candidate generation ranked by a bigram language model learned from the unlabeled corpus, phonetic similarity and protection of numbers, units and Latin names. Under leakage-free 5-fold cross-validation, the pipeline reduces WER from [x]\% to [y]\% and CER from [x]\% to [y]\%, matching or outperforming Vietnamese seq2seq correctors and open LLMs of 3--7B parameters while running [k] times faster on a CPU. A hybrid variant that queries an LLM only for low-confidence tokens further reduces WER to [z]\%. Correction also improves downstream field extraction, toponym mapping and term search.}
+
+\section{Tạp chí mục tiêu}
+Số liệu SCImago 2025 tra cứu ngày 14/12/2026. Hạng Q thay đổi hằng năm, cần kiểm tra lại trên scimagojr.com trước khi nộp.
+
+\begin{longtable}{L{5.8cm}L{3.2cm}L{6.6cm}}
+\toprule
+\textbf{Tạp chí} & \textbf{SJR, hạng} & \textbf{Ghi chú} \\ \midrule
+\textbf{Vietnam Journal of Computer Science} (World Scientific) & 0,308; Q3 (một số danh mục Q2) & \textbf{Đề xuất chính}: truy cập mở, không thu phí, quen đề tài tiếng Việt \\
+Informatica (Slovenia) & 0,257; Q3 & Có thu phí đăng bài \\
+International Journal of Advanced Computer Science and Applications (IJACSA) & 0,327; Q3 & Dự phòng: xét duyệt nhanh nhưng đăng rất nhiều bài/năm, uy tín thấp hơn \\
+Cybernetics and Information Technologies & 0,456; Q2 & Thử nếu kết quả tốt \\
+Journal of Information and Telecommunication & 0,511; Q2 & Thử nếu kết quả tốt \\
+ACM TALLIP & 0,574; Q2 & Đúng chủ đề ngôn ngữ ít tài nguyên; yêu cầu cao hơn \\ \bottomrule
+\end{longtable}
+Lưu ý: Journal of Computer Science and Cybernetics (Tạp chí Tin học và Điều khiển học) không tìm thấy trên SCImago, nên không tính là Q3.
+
+\section{Rủi ro và cách xử lý}
+\begin{itemize}
+\item \textbf{Kết quả K-Fold thấp hơn số trong luận văn:} vẫn viết được; nhấn mạnh đánh giá trung thực và lợi thế chi phí.
+\item \textbf{LLM 7B tốt hơn rõ rệt:} chuyển trọng tâm sang phương án lai H1 (giữ độ chính xác, giảm chi phí).
+\item \textbf{Bản quyền khi công bố bộ kiểm chuẩn:} chỉ công bố đoạn ngắn cho mục đích nghiên cứu, hoặc xin phép NXB Trẻ.
+\item \textbf{Tác giả:} thống nhất trước thứ tự tác giả với anh Danh và GVHD; ghi rõ bài phát triển từ luận văn.
+\end{itemize}
+
+\end{document}

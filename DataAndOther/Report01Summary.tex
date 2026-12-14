@@ -1,0 +1,172 @@
+% Biên dịch: xelatex Report01Summary.tex (chạy 2 lần)
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}\sloppy
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{labelsep=period,font=small}
+
+\begin{document}
+
+\begin{center}
+{\bfseries ĐẠI HỌC CẦN THƠ\\TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[1.2em]
+{\Large\bfseries BÁO CÁO TỔNG HỢP VÀ KẾ HOẠCH LUẬN VĂN}\\[0.5em]
+Ứng dụng di động tra cứu thực vật ``Cây cỏ Việt Nam'' và bài báo khoa học\\
+Ngày lập: 14/12/2026
+\end{center}
+
+\section{Mục tiêu}
+\begin{enumerate}
+\item \textbf{Ứng dụng di động (Android)} dựa trên hệ thống Plant-Knowledge-System; thiếu API nào thì bổ sung vào backend.
+\item \textbf{Bài báo khoa học} từ luận văn của anh Nguyễn Hoàng Tiến Danh (B2205858): quy trình OCR -- sửa lỗi hậu OCR (SymSpell + N-gram) -- trích xuất trường -- chuẩn hóa danh pháp GBIF.
+\end{enumerate}
+Hai nhiệm vụ ứng với sản phẩm 3.3 (App Android) và 1.1 (bài báo) của đề tài cấp cơ sở ``Số hóa, trích xuất tri thức thực vật học từ bộ sách Cây cỏ Việt Nam\ldots'' (TS. Trương Minh Thái, 04/2027 -- 03/2028).
+
+\section{Tài liệu và mã nguồn}
+\begin{longtable}{L{6.6cm}L{9.5cm}}
+\toprule
+\textbf{Đường dẫn} & \textbf{Nội dung} \\ \midrule
+tai\_lieu/\allowbreak Luan\_van\_B2205858\_TienDanh.pdf & Luận văn anh Danh (65 tr., bảo vệ 22/04/2026) \\
+tai\_lieu/\allowbreak Thuyet\_minh\_de\_tai\_CCVN\_2027.pdf & Thuyết minh đề tài: nội dung, tiến độ, yêu cầu sản phẩm \\
+ma\_nguon/\allowbreak Plant-Knowledge-System-Modify-Deploy/ & Web + AI (KN-16): backend Node.js/Express, PostgreSQL + pgvector, React, FastAPI MobileNetV3, Docker \\
+ma\_nguon/data-preparation/ & Dữ liệu 01 $\rightarrow$ 06, dữ liệu làm giàu Ngành $\rightarrow$ Loài, so khớp số trang (nhtdanh) \\
+ma\_nguon/pipeline\_goc/ & Pipeline gốc: OCR (Tesseract), tách block, sửa lỗi, cào GBIF \\
+experiments/ & Script thực nghiệm cho bài báo (Colab) và kết quả JSON \\
+bao\_cao/ & Báo cáo này \\ \bottomrule
+\end{longtable}
+
+\section{Hiện trạng}
+\subsection{Hệ thống web KN-16}
+API có sẵn: \texttt{/api/auth} (login, refresh, logout, me, profile), \texttt{/api/public} (home-data, taxonomy, detail, taxonomy-tree, compare, varieties), \texttt{/api/taxonomy} (CRUD), \texttt{/api/admin} (thống kê, tài khoản), \texttt{/api/ai/search} (tìm ảnh tương tự). Tồn tại: dịch vụ AI và RabbitMQ đang bị tắt trong docker-compose/nginx; thư mục \texttt{models/} không có trong repo; refresh token chỉ qua cookie; mật khẩu mặc định nằm trong \texttt{envs/}.
+
+\subsection{Quy trình của anh Danh}
+OCR Tesseract $\rightarrow$ 11.506 khối loài $\rightarrow$ sửa lỗi SymSpell + Bigram (WER 16,50\% $\rightarrow$ 6,58\%, CER 3,22\% $\rightarrow$ 2,07\% trên 494 khối) $\rightarrow$ tách trường, ánh xạ 118 thuật ngữ $\rightarrow$ chuẩn hóa GBIF (10.171 loài, 409 dưới loài, 2.465 chi, 309 họ) $\rightarrow$ 60.151 ảnh iNaturalist/Wikipedia/GBIF.
+
+\subsection{Thực nghiệm đã có}
+\begin{longtable}{L{3cm}L{7.6cm}L{5cm}}
+\toprule
+\textbf{Thực nghiệm} & \textbf{Nội dung} & \textbf{Trạng thái} \\ \midrule
+Exp1 & 5-Fold không rò rỉ, ablation, Wilcoxon (CPU) & Có script, \textbf{chưa có kết quả} \\
+Exp2, Exp2b & Baseline seq2seq tiếng Việt, Qwen2.5-3B (GPU T4) & Có kết quả \\
+Exp3 & Trích xuất trường, dịch chuyển danh pháp, số trang & Có kết quả \\ \bottomrule
+\end{longtable}
+
+Số liệu chính (WER/CER đo ở chế độ tách từ chuẩn):
+\begin{itemize}
+\item OCR thô 22,57/4,21\%; chỉ tách từ dính bằng từ điển 9,16/2,69\%; seq2seq bmd1905 11,94/3,66\%; Qwen 3-shot 10,42/3,97\% (Fold-0) nhưng mất 3,8 giây/khối.
+\item So khớp số trang: 92,03\% $\rightarrow$ 99,89\% (còn 13 loài).
+\item Danh pháp: 6.921 giữ nguyên, 1.913 đổi chi, 2.395 đổi tính ngữ, 64 không khớp; 2.396 taxon GBIF chưa ghi nhận tại Việt Nam.
+\end{itemize}
+
+\section{Nhiệm vụ 1 -- Ứng dụng di động}
+\textbf{Yêu cầu (thuyết minh):} Android 10+, tra cứu đa tiêu chí, lưu ngoại tuyến, JWT qua HTTPS, phản hồi dưới 1 giây.\\
+\textbf{Công nghệ đề xuất:} React Native (Expo) -- tận dụng kinh nghiệm React của frontend-web; SQLite cho ngoại tuyến.\\
+\textbf{Màn hình:} trang chủ, tìm kiếm, cây phân loại, chi tiết loài, nhận dạng bằng ảnh, yêu thích/lịch sử, tải ngoại tuyến, đăng nhập, đóng góp ảnh.
+
+\begin{longtable}{L{0.5cm}L{8cm}L{4.9cm}L{1.5cm}}
+\caption{API cần bổ sung/sửa}\\
+\toprule
+\textbf{\#} & \textbf{API} & \textbf{Lý do} & \textbf{Ưu tiên} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{API} & \textbf{Lý do} & \textbf{Ưu tiên} \\ \midrule
+\endhead
+1 & Refresh/logout nhận token qua body; \texttt{POST /auth/register} & Cookie không phù hợp app; chưa có đăng ký & Cao \\
+2 & Mở lại backend-AI + RabbitMQ, proxy \texttt{/api/ai/}; upload ảnh multipart; xin file mô hình & Nhận dạng ảnh đang tắt & Cao \\
+3 & \texttt{GET /public/search?q=} hợp nhất, không dấu (unaccent, pg\_trgm) & Tìm kiếm hiện rời rạc (ILIKE) & Cao \\
+4 & \texttt{GET /public/sync/manifest}, \texttt{/public/sync/export?since=} & Lưu ngoại tuyến & Cao \\
+5 & \texttt{/me/favorites}, \texttt{/me/history} & Cá nhân hóa & TB \\
+6 & \texttt{POST /contributions} + duyệt admin; \texttt{POST /feedback} & Đóng góp ảnh, báo lỗi & TB \\
+7 & Swagger/OpenAPI, thumbnail, phân trang, ETag & Tài liệu API, tiết kiệm dữ liệu & TB \\
+8 & \texttt{/public/provinces/geojson}, \texttt{/public/app-config} & Bản đồ phân bố, kiểm tra phiên bản & Thấp \\ \bottomrule
+\end{longtable}
+
+\section{Nhiệm vụ 2 -- Bài báo}
+\subsection{Vấn đề cần khắc phục từ luận văn}
+\begin{enumerate}
+\item \textbf{Rò rỉ dữ liệu:} Bigram xây từ chính 494 khối dùng để đánh giá và GridSearch $\Rightarrow$ cần đánh giá lại bằng K-Fold (Exp1).
+\item Thiếu baseline, ablation, kiểm định thống kê.
+\item Cách đo WER/CER chưa thống nhất (luận văn 6,58\%, evaluation\_report 5,88\%, Exp2 đo kiểu khác).
+\item Chưa đánh giá độ chính xác tách trường và chuẩn hóa danh pháp (cần chuyên gia lấy mẫu kiểm tra).
+\end{enumerate}
+
+\subsection{Hướng bài báo}
+\begin{itemize}
+\item \textbf{A (đề xuất):} Sửa lỗi hậu OCR nhẹ (SymSpell + Bigram + ngữ âm) cho văn bản thực vật học tiếng Việt lịch sử, đánh giá K-Fold, so với seq2seq và LLM về độ chính xác và chi phí.
+\item \textbf{B:} Bài quy trình đầy đủ từ ảnh sách đến hệ thống tra cứu web/mobile (hợp tạp chí trong nước).
+\item \textbf{C:} Bài dữ liệu: 11.431 mục loài + bộ kiểm chuẩn 494 khối + phân tích dịch chuyển danh pháp (cần làm rõ bản quyền).
+\end{itemize}
+\textbf{Dàn ý (A):} Giới thiệu -- Liên quan -- Dữ liệu và loại lỗi -- Phương pháp -- Thiết lập K-Fold -- Kết quả, ablation, baseline -- Ứng dụng toàn bộ sách -- Kết luận.\\
+\textbf{Nơi gửi:} Tạp chí Khoa học ĐH Cần Thơ; Journal of Computer Science and Cybernetics; hội nghị FAIR, KSE, SoICT, RIVF; Biodiversity Data Journal (hướng C).
+
+\subsection{Tài liệu cần đọc}
+\begin{enumerate}[label={[\arabic*]}]
+\item Nguyen T.T.H. et al. (2021). Survey of post-OCR processing approaches. ACM Computing Surveys.
+\item Rigaud C. et al. (2019). ICDAR 2019 Competition on Post-OCR Text Correction.
+\item Do T. et al. (2025). Reference-based post-OCR processing with LLM for precise diacritic text\ldots\ AAAI.
+\item Le A. et al. (2025). A survey on Vietnamese document analysis and recognition. arXiv:2506.05061.
+\item Gueddah H. (2021). Weighted edit distance and N-gram models\ldots\ IJACSA.
+\item Tran N.L. et al. (2022). BARTpho. Interspeech.
+\item Le Guillarme N., Thuiller W. (2022). TaxoNERD. Methods in Ecology and Evolution.
+\item Govaerts R. et al. (2021). World Checklist of Vascular Plants. Scientific Data.
+\item Wilkinson M.D. et al. (2016). The FAIR Guiding Principles. Scientific Data.
+\end{enumerate}
+
+\section{Danh sách công việc}
+\begin{longtable}{L{1.4cm}L{9cm}L{1.5cm}L{2.7cm}}
+\toprule
+\textbf{Mã} & \textbf{Công việc} & \textbf{Ưu tiên} & \textbf{Trạng thái} \\ \midrule
+\endhead
+TL-01 & Clone repo, sắp xếp tài liệu, lập báo cáo & Cao & \textbf{Xong} \\
+TL-02 & Xác nhận phạm vi với GVHD (mục 8) & Cao & Chưa \\
+TL-03 & Xin file mô hình AI (KN-16), quyền thư mục OCR trên Drive & Cao & Chưa \\
+BE-01 & Chạy hệ thống web bằng Docker, đọc API & Cao & Chưa \\
+BE-02 & API 1--4 (auth, AI, tìm kiếm, đồng bộ) & Cao & Chưa \\
+BE-03 & API 5--8 & TB & Chưa \\
+MB-01 & Wireframe, khởi tạo dự án Expo & Cao & Chưa \\
+MB-02 & Màn hình tra cứu, cây phân loại, chi tiết & Cao & Chưa \\
+MB-03 & Nhận dạng ảnh, ngoại tuyến & Cao & Chưa \\
+MB-04 & Đăng nhập, yêu thích, đóng góp ảnh & TB & Chưa \\
+MB-05 & Kiểm thử, build APK & Cao & Chưa \\
+BB-01 & Đọc tài liệu, viết phần liên quan & Cao & Chưa \\
+BB-02 & Chạy Exp1 trên Colab CPU & Cao & Có script \\
+BB-03 & Thống nhất số liệu Exp2/Exp3 & Cao & Một phần \\
+BB-04 & Đánh giá tách trường/danh pháp với chuyên gia & TB & Chưa \\
+BB-05 & Viết bản thảo, sửa, nộp bài & Cao & Chưa \\
+LV-01 & Viết quyển luận văn, slide, bảo vệ & Cao & Chưa \\ \bottomrule
+\end{longtable}
+
+\section{Dự kiến tiến độ}
+Giả định bảo vệ cuối 4/2027, nghỉ Tết 01/02 -- 14/02/2027.
+\begin{longtable}{L{3.6cm}L{6cm}L{6.2cm}}
+\toprule
+\textbf{Thời gian} & \textbf{App và API} & \textbf{Bài báo} \\ \midrule
+15/12 -- 27/12/2026 & Chạy hệ thống, đọc API, xin mô hình & Đọc tài liệu, kiểm tra số liệu \\
+28/12 -- 10/01/2027 & Wireframe, đặc tả API, khởi tạo Expo & Chạy Exp1 \\
+11/01 -- 31/01/2027 & API 1--4 & Viết dữ liệu, phương pháp, thực nghiệm \\
+15/02 -- 21/03/2027 & Màn hình chính, nhận dạng, ngoại tuyến, API 5--8 & Đánh giá tách trường; bản thảo gửi GVHD \\
+22/03 -- 04/04/2027 & Kiểm thử, build APK & Sửa và nộp bài \\
+05/04 -- 25/04/2027 & Sửa lỗi, video demo, viết quyển & Theo dõi phản biện \\ \bottomrule
+\end{longtable}
+
+\section{Cần xác nhận với GVHD}
+\begin{enumerate}
+\item App dùng backend KN-16 hay hệ thống web của anh Danh (hai lược đồ khác nhau)? Báo cáo đang giả định KN-16.
+\item React Native hay Flutter; chỉ Android hay cả iOS.
+\item Nhận dạng bằng ảnh có thuộc phạm vi không.
+\item Hướng bài báo, nơi gửi, danh sách tác giả.
+\item Máy chủ demo có HTTPS; lịch bảo vệ chính thức.
+\end{enumerate}
+
+\end{document}

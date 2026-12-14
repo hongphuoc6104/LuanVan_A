@@ -1,0 +1,392 @@
+{
+ "notebooks": {
+  "88461df6-867f-47dd-8400-128e3ac87d15": {
+   "fetched": 1797266244.4922004,
+   "sources": {
+    "ed0717aa-a47d-4d80-8f47-265afcab0da2": {
+     "title": "[CHAT] 2026-12",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "bc78381d-1d61-4a88-9744-08af07e5a14e": {
+     "title": "[CODE] Pipeline Scripts Snapshot",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "f795d5c2-ec9a-48f3-b155-f9003f79dc3f": {
+     "title": "[DECISION] NotebookLM là bộ nhớ dài hạn của dự án",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "de8e55e7-7bf3-415d-800f-2736776feb35": {
+     "title": "[DOC] Data Overview",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "1239bfc7-b0a2-4a6c-bf90-32938c42a434": {
+     "title": "[DOC] Pipeline Logic",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "fdfce3fd-1acf-472a-b494-ce51453e17f8": {
+     "title": "[DOC] Project Rules (AGENTS.md)",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "64ed61a9-3bfe-4fda-81f5-48975568b5d5": {
+     "title": "[INDEX] Log 2026-12",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "17a241ec-9152-4e98-b5f5-7370e6550b9e": {
+     "title": "[INDEX] Project Memory Index",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "5f715448-7057-4b64-a8c4-9a1020a9d24b": {
+     "title": "[NOTE] Kiểm chứng khoảng trống khoa học Post-OCR CCVN",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "32f11712-fce7-4bcd-98d6-b8871c49aea3": {
+     "title": "[NOTE] Rà soát 5 giai đoạn luận văn CCVN cho bài báo khoa học",
+     "status": "processing",
+     "type": "text"
+    }
+   },
+   "labels": {
+    "📇 INDEX": {
+     "id": "7d6fc211-75b3-4288-af23-c7bfbb718c62",
+     "members": [
+      "17a241ec-9152-4e98-b5f5-7370e6550b9e"
+     ]
+    },
+    "💬 CHAT": {
+     "id": "44ee7f59-4d4e-4ab9-8f1b-2fb432cd1525",
+     "members": []
+    },
+    "💻 CODE": {
+     "id": "861c7c74-c3c5-45b1-9915-feab3240ead0",
+     "members": []
+    },
+    "⚖️ DECISION": {
+     "id": "fe485899-1973-47ff-b155-ff6fb36c708b",
+     "members": []
+    },
+    "status: accepted": {
+     "id": "54081107-60ed-452a-8c18-121eddf6ed40",
+     "members": [
+      "f795d5c2-ec9a-48f3-b155-f9003f79dc3f",
+      "f795d5c2-ec9a-48f3-b155-f9003f79dc3f"
+     ]
+    },
+    "📘 DOC": {
+     "id": "d6fc7a9a-621f-485d-8745-e6403ca9b48f",
+     "members": []
+    },
+    "📝 NOTE": {
+     "id": "6caf9f58-919f-4e2d-8084-98776b45900e",
+     "members": []
+    }
+   },
+   "labels_fetched": 1797254865.9636471
+  },
+  "2b16496c-94ac-490a-9913-3a74e3747182": {
+   "fetched": 1797266928.9909427,
+   "sources": {
+    "0f3ce972-851a-4cfe-b4db-e63bc3876f4d": {
+     "title": "DocProposalCcvn2027.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "b600df6e-8168-456a-8ad2-2f65cf080a63": {
+     "title": "DocRef01Do2025PostOcrLlm.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "1680d796-5676-4ad7-945f-554cd02d4738": {
+     "title": "DocRef02Le2025SurveyViDocAnalysis.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "12c65b56-7cbe-4e9c-9b59-241b04159434": {
+     "title": "DocRef03Nguyen2021SurveyPostOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "29f9d4fa-591b-4a0b-9fe9-ce022c3e978e": {
+     "title": "DocRef05Kanerva2025LlmPostOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "c39b709f-18d6-46a8-ad7a-6a1014b8537e": {
+     "title": "DocRef06Boros2024LlmHistorical.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "858422c2-0d4f-4ee7-a3a8-088717304169": {
+     "title": "DocRef07Thomas2024LlmNewspapers.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "791e73f0-14e4-4ec8-9414-61e899a10667": {
+     "title": "DocRef08Ehrmann2026HipeOcRepair.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "90b583c1-2ad9-4e4a-b9eb-36916c4ecafe": {
+     "title": "DocRef09Cacho2026EditVetoPostOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "727b0b06-70a3-4f2e-8590-8ec0d3000369": {
+     "title": "DocRef10Greif2025MultimodalOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "9c9d55c7-0ec3-4e07-a4c5-0aa1b8441f11": {
+     "title": "DocRef11Rijhwani2020EndangeredOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "ac867267-751d-4e47-a4e0-398e4ecb0afe": {
+     "title": "DocRef12Rijhwani2021SemiSupervisedOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "9cb76f76-8505-45dc-a441-0d12edb1cc70": {
+     "title": "DocRef13Gueddah2021WeightedEditNgram.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "7c39dc6f-351b-4267-9af3-e83cceb4fac0": {
+     "title": "DocRef15Tran2022BartPho.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "fe7692c4-0328-41da-8be3-607e30fcb572": {
+     "title": "DocRef16Phan2022ViT5.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "8dde82e2-4a92-4d92-8ef2-a5bcd2406b74": {
+     "title": "DocRef17Qwen25TechReport.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "2a01485e-a87f-44fd-bde4-a283cef05ff3": {
+     "title": "DocRef18Smith2007Tesseract.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "a557897e-c2e2-4b59-93ee-6ff0f7e61526": {
+     "title": "DocRef19Vu2018VnCoreNlp.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "3f6021c2-8c9f-4089-9868-a55d34b7fe71": {
+     "title": "DocRef20Nguyen2019ViHandwrittenPostOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "a82eb928-5c79-41b9-8ce8-b3de61a1414a": {
+     "title": "DocRef21Rigaud2019IcdarPostOcr.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "7e0ee524-ba61-4e87-b35a-c46df011cd6d": {
+     "title": "DocRef22Hal2026SurveyLlmPostOcr",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "9d48a376-c92d-41b4-a4a4-96bdec114510": {
+     "title": "DocRef23Konstantinidis2026CostAwareLlmRouting",
+     "status": "ready",
+     "type": "web_page"
+    },
+    "f0afe227-be04-4c28-ae52-39b2c4d45656": {
+     "title": "DocRef24Arxiv2026SeverityWeightedCer",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "d09675c1-79e8-4e3f-935c-7750f77bde71": {
+     "title": "DocRef25Bdj2026PlantLabelsOcrLlm",
+     "status": "ready",
+     "type": "web_page"
+    },
+    "826ceaee-4e13-422d-9754-f223a6d5f2c2": {
+     "title": "DocRef26PlosOne2026HistoricalFaunaLlm",
+     "status": "ready",
+     "type": "web_page"
+    },
+    "e1f2e2a7-7334-4daf-a4c3-b0c879de21d2": {
+     "title": "DocRef27Arxiv2025PlantSamHerbarium",
+     "status": "ready",
+     "type": "web_page"
+    },
+    "8bbb4aef-0459-44eb-af2c-4511e3b632c9": {
+     "title": "DocRef28Houjs2025SoSanhOcrTiengViet",
+     "status": "ready",
+     "type": "web_page"
+    },
+    "ec320ec7-8115-464a-8c4d-4050807171d1": {
+     "title": "DocRef29Aacl2026VmmuBenchmark",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "9f5204e9-6ffa-4962-a22f-5579f789067b": {
+     "title": "DocRef30Ngo2024ViSpellingBertTransformer",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "f5b0955f-f5cb-4cc7-99d7-e790a85e00aa": {
+     "title": "DocRef31Duong2026CayThuocChuMomRay",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "317ded91-2431-432e-9777-36b9df1a7f8e": {
+     "title": "DocThesisTienDanh.pdf",
+     "status": "ready",
+     "type": "pdf"
+    },
+    "8d2d8e1c-3393-45fa-b197-df0e4225e6ae": {
+     "title": "Pipe02Block01CleanPatterns.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "9e3c04ee-a339-4567-a254-dc8fbf884c7f": {
+     "title": "Pipe02Block02ScanUnusualChars.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "25b46f06-5d1c-4fca-b394-09dce2c62834": {
+     "title": "Pipe02Block03Extractor.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "90022426-33a2-4acc-9291-aba2ac97d880": {
+     "title": "Pipe02Block04ExtractJson.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "d36a55b8-8548-4160-aac2-1de68781997a": {
+     "title": "Pipe03Correct01Corrector.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "f46eb0a3-9c66-49cf-9329-c9de081db22b": {
+     "title": "Pipe03Correct02GridSearch.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "a6a52acb-7656-4a81-96c0-472553bf9871": {
+     "title": "Pipe03Correct03Evaluate.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "3c5e5b67-5750-4447-b2bb-0f14726af428": {
+     "title": "Pipe03Correct05Test.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "bd011c02-cbfb-4fe6-a39c-28777dfcf531": {
+     "title": "Pipe04CrawlBatch.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "a242b6bb-620d-447e-9ddd-fc78ac7896bf": {
+     "title": "Pipe04CrawlSingle.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "08b7bb89-9c21-460d-85a6-7fc366bd935b": {
+     "title": "Pipe04PrepMatchSpeciesPages.txt",
+     "status": "ready",
+     "type": "markdown"
+    },
+    "2c4d61d4-826d-4b78-b215-dbfca7708147": {
+     "title": "https://garuda.kemdiktisaintek.go.id/documents/detail/6135419",
+     "status": "error",
+     "type": "web_page"
+    }
+   },
+   "labels": {}
+  }
+ },
+ "items": {
+  "17a241ec-9152-4e98-b5f5-7370e6550b9e": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[INDEX] Project Memory Index",
+   "kind": "INDEX",
+   "updated": "2026-12-14 20:29 +0700",
+   "chars": 1488
+  },
+  "64ed61a9-3bfe-4fda-81f5-48975568b5d5": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[INDEX] Log 2026-12",
+   "kind": "INDEX",
+   "updated": "2026-12-14 20:28 +0700",
+   "chars": 448
+  },
+  "ed0717aa-a47d-4d80-8f47-265afcab0da2": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[CHAT] 2026-12",
+   "kind": "CHAT",
+   "updated": "2026-12-14 23:38 +0700",
+   "chars": 7507
+  },
+  "f795d5c2-ec9a-48f3-b155-f9003f79dc3f": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[DECISION] NotebookLM là bộ nhớ dài hạn của dự án",
+   "kind": "DECISION",
+   "updated": "2026-12-14 20:34 +0700",
+   "status": "accepted",
+   "chars": 1476
+  },
+  "de8e55e7-7bf3-415d-800f-2736776feb35": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[DOC] Data Overview",
+   "kind": "DOC",
+   "updated": "2026-12-14 20:28 +0700"
+  },
+  "1239bfc7-b0a2-4a6c-bf90-32938c42a434": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[DOC] Pipeline Logic",
+   "kind": "DOC",
+   "updated": "2026-12-14 20:28 +0700"
+  },
+  "fdfce3fd-1acf-472a-b494-ce51453e17f8": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[DOC] Project Rules (AGENTS.md)",
+   "kind": "DOC",
+   "updated": "2026-12-14 20:34 +0700",
+   "status": null,
+   "chars": 6168
+  },
+  "bc78381d-1d61-4a88-9744-08af07e5a14e": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[CODE] Pipeline Scripts Snapshot",
+   "kind": "CODE",
+   "updated": "2026-12-14 20:34 +0700",
+   "status": null,
+   "chars": 81818
+  },
+  "5f715448-7057-4b64-a8c4-9a1020a9d24b": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[NOTE] Kiểm chứng khoảng trống khoa học Post-OCR CCVN",
+   "kind": "NOTE",
+   "updated": "2026-12-14 22:54 +0700",
+   "status": null,
+   "chars": 4253
+  },
+  "32f11712-fce7-4bcd-98d6-b8871c49aea3": {
+   "nb": "88461df6-867f-47dd-8400-128e3ac87d15",
+   "title": "[NOTE] Rà soát 5 giai đoạn luận văn CCVN cho bài báo khoa học",
+   "kind": "NOTE",
+   "updated": "2026-12-14 23:37 +0700",
+   "status": null,
+   "chars": 4253
+  }
+ },
+ "last_log_ts": 1797266287.4869158
+}

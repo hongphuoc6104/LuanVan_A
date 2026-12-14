@@ -1,0 +1,279 @@
+% Biên dịch: xelatex Report03ProblemExplain.tex (chạy 2 lần)
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,array,booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}\sloppy
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\mk}[1]{\textbf{[#1]}}
+\tikzset{
+  box/.style={draw, rectangle, align=center, text width=#1, inner sep=4pt, font=\small},
+  box/.default=6.2cm,
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  badge/.style={draw, rounded corners=2pt, fill=white, inner sep=1.5pt, font=\scriptsize\bfseries},
+}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries GIẢI THÍCH BÀI TOÁN VÀ QUY TRÌNH\\TRONG LUẬN VĂN ``XÂY DỰNG HỆ THỐNG THÔNG TIN CHO BỘ SÁCH CÂY CỎ VIỆT NAM''}\\[0.4em]
+Kèm điểm cần cải tiến, mô hình cần so sánh và tài liệu tham khảo\\
+Ngày lập: 14/12/2026
+\end{center}
+
+% =================================================================
+\section{Bài toán là gì -- nói ngắn gọn}
+\textbf{Đầu vào:} khoảng 3.000 trang ảnh quét của bộ sách \textit{Cây cỏ Việt Nam} (GS. Phạm Hoàng Hộ, 3 tập, 1999--2000). Mỗi trang mô tả khoảng 3--4 loài cây.
+
+\textbf{Đầu ra mong muốn:} một cơ sở dữ liệu, mỗi loài là một bản ghi có cấu trúc: tên khoa học, tên Việt, mô tả (thân, lá, hoa, quả\ldots), nơi phân bố, công dụng, ảnh minh họa; tên khoa học được cập nhật theo phân loại hiện đại. Từ đó làm website/app tra cứu.
+
+\textbf{Cách làm:} cho máy ``đọc'' ảnh thành chữ (OCR), rồi sửa lỗi, tách thông tin và chuẩn hóa. Cái khó nằm ở bước sửa lỗi, vì:
+\begin{enumerate}
+\item \textbf{OCR đọc sai:} chữ in nhỏ, dòng sát nhau, dấu tiếng Việt nhỏ. Bốn loại lỗi chính: nhầm ký tự giống nhau (c/e, l/1, m/rn); sai hoặc mất dấu (hỏi thành ngã, ``Cỏ'' thành ``Cô''); dính hoặc tách sai chữ; ký tự rác do vết bẩn.
+\item \textbf{Văn phong viết dính có chủ đích của tác giả:} thuật ngữ được viết liền như ``bàotử'', ``tiểumộc'', ``láđài''. Đây \textit{không phải lỗi}, nhưng làm các bộ sửa chính tả tiếng Việt thông thường hiểu sai.
+\item \textbf{Từ ngữ cũ:} thuật ngữ Hán--Việt cổ (``pháthãn'' = làm ra mồ hôi), từ mượn Pháp (``sube'' = lớp bần), ký hiệu (``VI'' = ra hoa tháng 6, ``Tr.'' = cây trồng), địa danh trước năm 2000 (``Sông Bé'').
+\item \textbf{Tên khoa học đã thay đổi} sau 25 năm (ví dụ \textit{Desmanthus natans} nay là \textit{Neptunia oleracea}).
+\end{enumerate}
+
+\textbf{Ví dụ thật} (mẫu số 2 trong \texttt{evaluation\_report.txt} của luận văn):
+\begin{center}
+\begin{tabular}{L{2.2cm}L{13.6cm}}
+\toprule
+OCR & \textbf{Cô} có thân nằm rồi đứng, cao đến 30 cm, \ldots\ \textbf{dạibàotử} to vào 380 μ; \textbf{tiểubàotừ} 30 μ. \\
+Sau sửa lỗi & \textbf{Cỏ} có thân nằm rồi đứng, cao đến 30 cm, \ldots\ \textbf{đạibàotử} to vào 380 μ; \textbf{tiểubàotử} 30 μ. \\ \bottomrule
+\end{tabular}
+\end{center}
+Ở đây máy sửa đúng 3 lỗi dấu và ký tự (Cô $\rightarrow$ Cỏ, d $\rightarrow$ đ, ừ $\rightarrow$ ử) nhưng giữ nguyên các từ viết dính và số đo.
+
+Phần làm tốt nhất của luận văn, và cũng là phần có thể viết bài báo, là \textbf{bước sửa lỗi sau OCR} (post-OCR correction).
+
+% =================================================================
+\section{Quy trình tổng thể của luận văn}
+Các ô có nhãn \mk{số} là chỗ có thể cải tiến hoặc can thiệp, giải thích ở mục 6.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[box=9cm] (n1) {Ảnh quét 3 tập sách Cây cỏ Việt Nam (khoảng 3.000 trang)};
+\node[box=9cm, below=of n1] (n2) {OCR bằng Tesseract (mô hình LSTM, tiếng Việt)\\$\rightarrow$ văn bản thô của 2.873 trang};
+\node[box=9cm, below=of n2] (n3) {Tách khối bằng biểu thức chính quy (Regex)\\$\rightarrow$ 11.506 khối, mỗi khối là một loài hoặc dưới loài};
+\node[box=9cm, below=of n3] (n4) {Tách mỗi khối thành: số thứ tự, danh pháp, tên Việt,\\mô tả tiếng Việt, tóm tắt tiếng Anh};
+
+\node[box=6.2cm, below=12mm of n4, xshift=-3.6cm] (a1) {\textbf{Luồng A -- Sửa lỗi chính tả}\\SymSpell + Unigram/Bigram + ngữ âm\\(chi tiết ở mục 3)};
+\node[box=6.2cm, below=of a1] (a2) {Tách mô tả thành trường: dạng sống, lá, sinh sản, mùa hoa, phân bố, công dụng\ldots};
+\node[box=6.2cm, below=of a2] (a3) {Ánh xạ 118 thuật ngữ cổ và địa danh cũ sang cách gọi hiện nay (34 tỉnh, thành)};
+
+\node[box=6.2cm, below=12mm of n4, xshift=3.6cm] (b1) {\textbf{Luồng B -- Đối chiếu tên khoa học với GBIF}\\$\rightarrow$ tên được chấp nhận, đồng danh};
+\node[box=6.2cm, below=of b1] (b2) {Bổ sung các cấp Chi, Họ, Bộ, Lớp, Ngành; tên thường gọi, giới thiệu (Wikipedia)};
+\node[box=6.2cm, below=of b2] (b3) {Lấy ảnh từ iNaturalist, Wikipedia, GBIF (60.151 ảnh)};
+
+
+\node[box=9cm] (m1) at ($(a3.south)!0.5!(b3.south)+(0,-1.3)$) {Gộp dữ liệu, kiểm tra thủ công\\$\rightarrow$ 10.171 loài, 409 dưới loài, 2.465 chi, 309 họ};
+\node[box=9cm, below=of m1] (m2) {Cơ sở dữ liệu PostgreSQL $\rightarrow$ website tra cứu};
+
+\draw[arr] (n1) -- (n2); \draw[arr] (n2) -- (n3); \draw[arr] (n3) -- (n4);
+\draw[arr] (n4.south) -- ++(0,-0.45) -| (a1.north);
+\draw[arr] (n4.south) -- ++(0,-0.45) -| (b1.north);
+\draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3);
+\draw[arr] (b1) -- (b2); \draw[arr] (b2) -- (b3);
+\draw[arr] (a3.south) -- (a3.south |- m1.north);
+\draw[arr] (b3.south) -- (b3.south |- m1.north);
+\draw[arr] (m1) -- (m2);
+
+\node[badge] at (n2.north east) {1};
+\node[badge] at (n3.north east) {2};
+\node[badge] at (a1.north east) {3--9};
+\node[badge] at (a2.north east) {10};
+\node[badge] at (b1.north east) {11};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ghi chú:} Luồng A là phần ngôn ngữ (sửa lỗi, tách trường), luồng B là phần sinh học (danh pháp, làm giàu). Bài báo Q3 đề xuất tập trung vào luồng A, cụ thể là ô ``Sửa lỗi chính tả''.
+
+% =================================================================
+\section{Bên trong bộ sửa lỗi}
+Bộ sửa lỗi nằm trong \texttt{ma\_nguon/\allowbreak pipeline\_goc/\allowbreak SỬA LỖI/\allowbreak corrector.py}. Nó dùng 4 từ điển tự xây: Unigram (3.310 từ kèm tần suất), Bigram (13.496 cặp từ), từ ghép (khoảng 1.370 mục, ví dụ ``bàotử'' $\leftrightarrow$ ``bào tử''), danh sách giữ nguyên (khoảng 2.000 mục).
+
+\begin{center}
+\begin{tikzpicture}[node distance=3.5mm]
+\tikzset{st/.style={box=7.4cm, align=left}, ex/.style={box=7.2cm, align=left, dashed, font=\small\itshape}}
+\node[st] (s0) {\textbf{Đầu vào:} đoạn mô tả tiếng Việt sau OCR};
+\node[st, below=of s0] (s1) {\textbf{B1. Ghép từ ghép đang viết rời} về dạng viết dính của sách (dùng từ điển từ ghép, thuật toán Aho--Corasick)};
+\node[st, below=of s1] (s2) {\textbf{B2. Che (masking)} các phần không được sửa: số, kích thước, đơn vị, số La Mã, số nhiễm sắc thể, từ trong danh sách giữ nguyên};
+\node[st, below=of s2] (s3) {\textbf{B3. Ghép 2--3 mảnh} bị OCR cắt rời nếu ghép lại thành một từ có trong từ điển};
+\node[st, below=of s3] (s4) {\textbf{B4. Sinh ứng viên:} với mỗi từ, SymSpell tìm các từ trong từ điển cách nó tối đa 2 phép sửa ký tự};
+\node[st, below=of s4] (s5) {\textbf{B5. Chấm điểm} từng ứng viên bằng hàm Score, chọn ứng viên điểm cao nhất};
+\node[st, below=of s5] (s6) {\textbf{B6. Lặp lại} B3--B5 thêm một lượt};
+\node[st, below=of s6] (s7) {\textbf{B7. Mở che:} trả lại số liệu gốc};
+\node[st, below=of s7] (s8) {\textbf{B8. Tách từ viết dính} ra tiếng Việt chuẩn để lưu vào cơ sở dữ liệu};
+
+\node[ex, right=6mm of s1] (e1) {``bào tử'' $\rightarrow$ ``bàotử''};
+\node[ex, right=6mm of s2] (e2) {``cao đến 30 cm'' $\rightarrow$ ``cao đến [UNIT]''\\``2n=200'' $\rightarrow$ ``[SCI]''};
+\node[ex, right=6mm of s3] (e3) {``thay thế'' $\rightarrow$ ``thaythế''};
+\node[ex, right=6mm of s4] (e4) {``Cô'' $\rightarrow$ \{cô, cỏ, có, \ldots\}};
+\node[ex, right=6mm of s5] (e5) {``cỏ'' thắng (xem ví dụ tính điểm bên dưới)};
+\node[ex, right=6mm of s6] (e6) {sửa tiếp các từ mà từ bên cạnh vừa được sửa};
+\node[ex, right=6mm of s7] (e7) {``[UNIT]'' $\rightarrow$ ``30 cm''};
+\node[ex, right=6mm of s8] (e8) {``đạibàotử'' $\rightarrow$ ``đại bào tử''};
+
+\foreach \a/\b in {s0/s1,s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8} \draw[arr] (\a) -- (\b);
+\node[badge] at (s1.north east) {4};
+\node[badge] at (s2.north east) {5};
+\node[badge] at (s4.north east) {6};
+\node[badge] at (s5.north east) {6, 7};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Hàm chấm điểm}
+Với từ OCR $O$ và ứng viên $w$:
+\begin{align*}
+\text{Score}(w) ={}& w_{dist}\cdot d(w,O) &&\text{(1)}\\
+&+ \log\big(C_{ug}(w)+1\big) + w_{ctx}\cdot \log\big(C_{bg}(\text{trước},w) + C_{bg}(w,\text{sau}) + 1\big) &&\text{(2)}\\
+&+ w_{phon}\cdot[\,\text{bỏ dấu}(w)=\text{bỏ dấu}(O)\,] &&\text{(3)}
+\end{align*}
+(1) phạt nếu phải sửa nhiều ký tự; (2) thưởng từ phổ biến và hợp với từ đứng trước, đứng sau; (3) thưởng nếu ứng viên chỉ khác từ OCR ở dấu thanh.
+\begin{itemize}
+\item $d(w,O)$: số phép sửa ký tự từ $O$ thành $w$; $C_{ug}$: số lần $w$ xuất hiện; $C_{bg}$: số lần cặp từ xuất hiện.
+\item Trọng số tốt nhất tìm bằng GridSearch: $w_{dist}=-4$, $w_{ctx}=2{,}5$, $w_{phon}=2{,}5$. Nếu từ bên cạnh là số/đơn vị, điểm Bigram được nhân 3.
+\item Lưu ý: luận văn viết công thức với $\ln$, còn code dùng $\log_{10}$. Khi viết bài cần thống nhất.
+\end{itemize}
+
+\textbf{Ví dụ tính điểm} cho từ OCR ``Cô'' đứng đầu câu, từ sau là ``có'' (số đếm là \textit{giả định} để minh họa, dùng $\log_{10}$):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Ứng viên & $d$ & Phạt & $C_{ug}$ & $C_{bg}(w,\text{có})$ & Ngữ âm & Score \\ \midrule
+cô & 0 & 0 & 2 & 0 & 0 (không sửa) & 0,48 \\
+\textbf{cỏ} & 1 & $-4$ & 1.500 & 400 & $+2{,}5$ & \textbf{8,18} \\
+có & 1 & $-4$ & 9.000 & 5 & $+2{,}5$ & 4,40 \\ \bottomrule
+\end{tabular}
+\end{center}
+``cỏ'' thắng vì cặp ``cỏ có'' rất hay gặp ở đầu mô tả (``Cỏ có thân\ldots''), dù ``có'' là từ phổ biến hơn.
+
+\subsection{Khi nào bộ sửa lỗi làm sai}
+\begin{itemize}
+\item \textbf{Sửa quá tay:} ``Poulo-panjang'' (tên đảo) bị sửa thành ``Poulo-phanrang'' (mẫu số 1).
+\item \textbf{Bỏ sót:} ``cănhành'' không được sửa thành ``căntrạng'' vì cả hai đều là từ hợp lệ (mẫu số 3).
+\item \textbf{Làm mất ký hiệu:} ``1/2'' thành ``1 2'' (mẫu số 3).
+\item \textbf{Từ hiếm:} từ chỉ xuất hiện vài lần không có trong từ điển thì không sửa được.
+\end{itemize}
+
+% =================================================================
+\section{Cách đánh giá và vấn đề ``lộ đề''}
+\textbf{WER} (tỷ lệ lỗi từ) $=$ số từ sai $/$ tổng số từ đúng. \textbf{CER} (tỷ lệ lỗi ký tự) tương tự ở mức ký tự. Ví dụ: đáp án ``Cỏ có thân'', máy ra ``Cô có thân'' $\Rightarrow$ WER $= 1/3 = 33\%$, CER $= 1/10 = 10\%$.
+
+Luận văn có 494 khối được sửa tay làm đáp án. Kết quả báo cáo: WER 16,50\% $\rightarrow$ 6,58\%, CER 3,22\% $\rightarrow$ 2,07\%.
+
+\textbf{Vấn đề:} cùng 494 khối này được dùng cho cả 3 việc. Giống như cho học sinh xem đề trước khi thi, điểm sẽ cao hơn thực lực.
+
+\begin{center}
+\begin{tikzpicture}
+\node[box=5cm] (d) at (-4.2,0) {\textbf{Luận văn}\\494 khối đã sửa tay};
+\node[box=2.1cm] (x1) at (-6.8,-1.7) {Xây Bigram};
+\node[box=2.1cm] (x2) at (-4.2,-1.7) {Dò trọng số};
+\node[box=2.1cm] (x3) at (-1.6,-1.7) {Chấm điểm};
+\draw[arr] (d) -- (x1); \draw[arr] (d) -- (x2); \draw[arr] (d) -- (x3);
+\node[font=\small\itshape, text width=6cm, align=center] at (-4.2,-2.9) {Mô hình đã ``thấy'' đáp án\\$\Rightarrow$ kết quả bị thổi phồng};
+\node[box=6cm] (g) at (4.2,0) {\textbf{Cách đúng (script Exp1)}\\494 khối chia 5 phần, lặp 5 lần};
+\node[box=2.6cm] (y1) at (2.6,-1.7) {4 phần: dò trọng số};
+\node[box=2.6cm] (y2) at (5.8,-1.7) {1 phần: chấm điểm};
+\draw[arr] (g) -- (y1); \draw[arr] (g) -- (y2);
+\node[box=6cm] (y3) at (4.2,-3.2) {Bigram xây từ khoảng 11.000 khối \textit{chưa gán nhãn}, bỏ hết khối dùng để chấm};
+\node[font=\small\itshape, text width=6cm, align=center] at (4.2,-4.6) {Báo cáo trung bình $\pm$ độ lệch của 5 lần};
+\end{tikzpicture}
+\end{center}
+
+Ngoài ra, luận văn so sánh ở dạng viết dính (trước bước B8). Thực nghiệm Exp2 so sánh sau khi tách từ, nên số liệu khác: OCR thô 22,57\%; chỉ tách từ dính 9,16\%; mô hình seq2seq \texttt{bmd1905} 11,94\%; Qwen2.5-3B 3-shot 10,42\% (WER).
+
+% =================================================================
+\section{Những gì đã có và chưa có}
+\begin{longtable}{L{5.4cm}L{4.2cm}L{5.8cm}}
+\toprule
+\textbf{Hạng mục} & \textbf{Trạng thái} & \textbf{File} \\ \midrule
+Code sửa lỗi, đánh giá, GridSearch & Có & \texttt{pipeline\_goc/\allowbreak SỬA LỖI/} \\
+494 khối gán nhãn, từ điển & Có & \texttt{pipeline\_goc/\allowbreak SỬA LỖI/\allowbreak data/} \\
+Exp1: 5-Fold, ablation, kiểm định & Có script, \textbf{chưa chạy} & \path{experiments/exp1_*.py} \\
+Exp2: seq2seq, Qwen2.5-3B & Có kết quả & \path{experiments/results/exp2*.json} \\
+Exp3: tách trường, danh pháp, số trang & Có kết quả & \path{experiments/results/exp3_results.json} \\
+BARTpho/ViT5 tinh chỉnh, Qwen 7B, phương án lai & Chưa có & -- \\ \bottomrule
+\end{longtable}
+
+% =================================================================
+\section{Chỗ cần cải tiến, can thiệp hoặc thêm mô hình so sánh}
+Số trong cột \# khớp với nhãn trên sơ đồ mục 2 và 3. Cột ``Tài liệu'' chỉ tới mục 7.
+
+\begin{longtable}{L{0.6cm}L{2.6cm}L{4.4cm}L{5.4cm}L{1.6cm}}
+\toprule
+\textbf{\#} & \textbf{Vị trí} & \textbf{Hiện trạng} & \textbf{Cải tiến / can thiệp / so sánh} & \textbf{Tài liệu} \\ \midrule
+\endhead
+1 & OCR & Chỉ dùng Tesseract & So sánh thêm VietOCR, PaddleOCR, Surya, hoặc mô hình đa phương thức (Qwen2.5-VL, Gemini) đọc trực tiếp ảnh. \textit{Tùy chọn}: cần ảnh trang sách trên Drive & R2, R10, R18 \\
+2 & Tách khối & Regex; so khớp trang 92\% & Đã cải tiến lên 99,89\% ở Exp3; không thuộc bài OCR & -- \\
+3 & Đánh giá & Lộ đề; 1 lần đo; chỉ WER/CER & 5-Fold; Bigram từ dữ liệu chưa gán nhãn; dò trọng số trên tập riêng; Wilcoxon, khoảng tin cậy; đo thêm \textbf{tỷ lệ sửa quá tay} và tỷ lệ giữ số liệu, tên Latin & R3, R4, R5, R8 \\
+4 & B1 -- Từ ghép & Từ điển làm tay khoảng 1.370 mục & Tự phát hiện từ ghép bằng thống kê (tần suất, PMI); đo riêng tác dụng (đã thấy WER 22,57\% $\rightarrow$ 9,16\%) & R13 \\
+5 & B2 -- Che & Regex số, đơn vị; danh sách giữ nguyên & Đo tỷ lệ giữ đúng thực thể; thêm che tên Latin và địa danh tự động & R3 \\
+6 & B4, B5 -- Sinh ứng viên và chấm điểm & Khoảng cách sửa như nhau cho mọi ký tự; cộng tuyến tính; Bigram & Học \textbf{bảng nhầm lẫn ký tự} từ dữ liệu train (c/e, d/đ, ừ/ử) thay khoảng cách đều; làm mịn Kneser--Ney; thử Trigram hoặc N-gram ký tự; mô hình kênh nhiễu (noisy channel) & R3, R13 \\
+7 & B5 -- Quyết định sửa & Luôn chọn điểm cao nhất & Thêm \textbf{ngưỡng tin cậy}: không đủ chắc thì giữ nguyên, để giảm sửa quá tay (lỗi ``Poulo-panjang'') & R5, R8, R9 \\
+8 & Mô hình so sánh & Chỉ có \texttt{bmd1905} và Qwen2.5-3B (Exp2) & Thêm BARTpho/ViT5 tinh chỉnh trên 4 fold, có thêm dữ liệu nhiễu tổng hợp; Qwen2.5-7B zero/few-shot; có thể thêm 1 LLM thương mại trên tập nhỏ làm mốc trên & R6, R7, R11, R15, R16, R17 \\
+9 & Phương án lai (\textbf{điểm mới}) & Chưa có & (a) Bộ nhẹ sửa trước, chỉ gửi các từ điểm thấp sang LLM; (b) LLM viết lại, rồi một bộ lọc chấp nhận hoặc từ chối từng chỗ sửa & R9, R1, R12 \\
+10 & Hạ nguồn & Chưa đo tác động & So sánh trước/sau sửa lỗi: độ phủ tách trường, tỷ lệ ánh xạ địa danh, độ phủ tìm kiếm thuật ngữ & -- \\
+11 & Danh pháp GBIF & Đã đối chiếu & Để bài báo riêng (sinh học), không đưa vào bài OCR & -- \\ \bottomrule
+\end{longtable}
+
+\textbf{Ưu tiên cho bài Q3:} bắt buộc 3, 8; nên làm 6, 7, 9, 10; tùy chọn 1, 4, 5.
+
+\textbf{Lỗi trích dẫn trong luận văn cần sửa:} tài liệu [6] VnCoreNLP ghi tác giả ``V. Q. Nguyen, V. D. Nguyen, T. Vu\ldots'', đúng phải là Thanh Vu, Dat Quoc Nguyen, Dai Quoc Nguyen, Mark Dras, Mark Johnson (NAACL 2018).
+
+% =================================================================
+\section{Tài liệu tham khảo}
+Các file đã tải nằm ở \texttt{tai\_lieu/bai\_bao\_tham\_khao/}, đánh số theo cột R. Tất cả đều là bản công khai (arXiv, ACL Anthology, Zenodo, trang tạp chí). Mục ``Chỉ có link'' là bài không tải được tự động.
+
+\begin{longtable}{L{0.7cm}L{6.2cm}L{4.9cm}L{3.2cm}}
+\toprule
+\textbf{R} & \textbf{Bài báo} & \textbf{Đọc để làm gì} & \textbf{Truy cập} \\ \midrule
+\endhead
+\multicolumn{4}{l}{\textit{Hậu xử lý OCR -- tổng quan và đánh giá}} \\
+3 & Nguyen T.T.H., Jatowt, Coustaty, Doucet (2021). Survey of Post-OCR Processing Approaches. ACM Computing Surveys 54(6) & Tổng quan các hướng; viết phần liên quan & Đã tải (Zenodo) \\
+4 & Rigaud và cs. (2019). ICDAR 2019 Competition on Post-OCR Text Correction & Cách tổ chức đánh giá, chỉ số & Chỉ có link: \url{https://zenodo.org/records/3459116} \\
+8 & Ehrmann và cs. (2026). ICDAR 2026 HIPE-OCRepair Competition on LLM-Assisted OCR Post-Correction & Mới nhất; LLM sửa OCR, vấn đề sửa quá tay & Đã tải (arXiv 2607.08143) \\
+\multicolumn{4}{l}{\textit{LLM sửa lỗi OCR -- mô hình so sánh và phương án lai}} \\
+1 & Do, Tran, Vo, Kim (2025). Reference-Based Post-OCR Processing with LLM for Precise Diacritic Text in Historical Document Recognition. AAAI 2025 & \textbf{Gần nhất}: sách tiếng Việt cổ, nhưng cần ebook tham chiếu & Đã tải (arXiv 2410.13305) \\
+5 & Kanerva và cs. (2025). OCR Error Post-Correction with LLMs in Historical Documents -- No Free Lunches. RESOURCEFUL 2025 & LLM mở; sửa quá tay ở văn bản ít lỗi & Đã tải (arXiv 2502.01205) \\
+6 & Boros và cs. (2024). Post-Correction of Historical Text Transcripts with LLMs -- An Exploratory Study. LaTeCH-CLfL 2024 & Cách viết prompt, so 14 LLM & Đã tải (ACL Anthology) \\
+7 & Thomas, Gaizauskas, Lu (2024). Leveraging LLMs for Post-OCR Correction of Historical Newspapers. LT4HALA 2024 & Tinh chỉnh Llama sửa OCR & Đã tải (ACL Anthology) \\
+9 & Cacho (2026). Rewrite, Then Veto -- Rewriter-Agnostic Edit Gating for LLM-Based Post-OCR Correction & Bộ lọc chấp nhận/từ chối từng chỗ sửa (cho mục 9) & Đã tải (arXiv 2611.05539) \\
+10 & Greif, Griesshaber, Greif (2025). Multimodal LLMs for OCR, OCR Post-Correction, and NER in Historical Documents & LLM đa phương thức đọc ảnh (cho mục 1) & Đã tải (arXiv 2504.00414) \\
+\multicolumn{4}{l}{\textit{Ít dữ liệu gán nhãn, tận dụng dữ liệu chưa gán nhãn}} \\
+11 & Rijhwani, Anastasopoulos, Neubig (2020). OCR Post Correction for Endangered Language Texts. EMNLP 2020 & Sửa OCR khi ít dữ liệu; dữ liệu nhiễu tổng hợp & Đã tải (ACL Anthology) \\
+12 & Rijhwani và cs. (2021). Lexically Aware Semi-Supervised Learning for OCR Post-Correction. TACL & Dùng dữ liệu chưa gán nhãn và từ vựng & Đã tải (ACL Anthology) \\
+\multicolumn{4}{l}{\textit{Phương pháp gốc của luận văn}} \\
+13 & Gueddah (2021). Efficient Weighted Edit Distance and N-gram Language Models to Improve Spelling Correction of Segmentation Errors. IJACSA 12(12) & Khoảng cách sửa có trọng số + N-gram; lỗi dính/tách chữ & Đã tải (thesai.org) \\
+-- & Garbe W. SymSpell (mã nguồn mở) & Thuật toán sinh ứng viên & \url{https://github.com/wolfgarbe/SymSpell} \\
+-- & Pham D.-H. (2025). Building an Automatic Spelling Correction System Using N-Gram Information Surrounding Error Word in Vietnamese Queries. ICMCSI 2025, tr. 635--640. DOI \url{10.1109/ICMCSI64620.2025.10883437} & Luận văn trích [7]; cải tiến SymSpell bằng N-gram quanh từ lỗi & Không công khai (IEEE Xplore); đọc qua tài khoản IEEE của thư viện ĐHCT \\
+\multicolumn{4}{l}{\textit{Tiếng Việt: OCR, mô hình ngôn ngữ}} \\
+2 & Le, Lam, Nguyen (2025). A Survey on Vietnamese Document Analysis and Recognition & Tổng quan OCR tiếng Việt & Đã tải (arXiv 2506.05061) \\
+-- & Nguyen Quoc Dung và cs. (2019). OCR Error Correction for Unconstrained Vietnamese Handwritten Text. SoICT 2019 & Sửa lỗi OCR tiếng Việt (chữ viết tay) & Chỉ có link: \url{https://dl.acm.org/doi/10.1145/3368926.3369686} \\
+15 & Tran, Le, Nguyen (2022). BARTpho -- Pre-trained Sequence-to-Sequence Models for Vietnamese. Interspeech 2022 & Mô hình so sánh (mục 8) & Đã tải (arXiv 2109.09701) \\
+16 & Phan và cs. (2022). ViT5 -- Pretrained Text-to-Text Transformer for Vietnamese. NAACL SRW 2022 & Mô hình so sánh (mục 8) & Đã tải (arXiv 2205.06457) \\
+17 & Qwen Team (2024). Qwen2.5 Technical Report & LLM so sánh (đã dùng ở Exp2) & Đã tải (arXiv 2412.15115) \\
+18 & Smith R. (2007). An Overview of the Tesseract OCR Engine. ICDAR 2007 & Công cụ OCR luận văn dùng & Đã tải (Google Research) \\
+19 & Vu, Nguyen, Nguyen, Dras, Johnson (2018). VnCoreNLP -- A Vietnamese NLP Toolkit. NAACL Demo & Luận văn trích [6] & Đã tải (arXiv 1801.01331) \\
+-- & bmd1905/vietnamese-correction-v2 & Mô hình so sánh đã dùng ở Exp2 & \url{https://huggingface.co/bmd1905/vietnamese-correction-v2} \\
+-- & VietOCR, PaddleOCR, Surya & OCR thay thế (mục 1) & \url{https://github.com/pbcquoc/vietocr}, \url{https://github.com/PaddlePaddle/PaddleOCR}, \url{https://github.com/VikParuchuri/surya} \\ \bottomrule
+\end{longtable}
+
+\textbf{Gợi ý thứ tự đọc:} R1 (gần đề tài nhất) $\rightarrow$ R3 (tổng quan) $\rightarrow$ R13 (phương pháp gốc) $\rightarrow$ R5, R8 (LLM và sửa quá tay) $\rightarrow$ R9 (phương án lai) $\rightarrow$ R11, R12 (ít dữ liệu).
+
+\end{document}

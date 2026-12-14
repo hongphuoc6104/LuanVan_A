@@ -1,0 +1,297 @@
+{
+  "experiment": "Exp3_Biodiversity_IE_and_PageAlignment",
+  "block_and_structured_ie": {
+    "raw_extracted_blocks_total": 11515,
+    "raw_blocks_parsed_ok": 11515,
+    "separator_distribution": {
+      "double_dot": 6449,
+      "last_period": 3943,
+      "none": 1123
+    },
+    "header_split_confidence": {
+      "high": 5712,
+      "medium": 3943,
+      "low": 1860
+    },
+    "blocks_03_total": 11487,
+    "blocks_03_with_viet_name": 10314,
+    "blocks_03_with_en_summary": 10876,
+    "blocks_04_corrected_total": 11431,
+    "blocks_05_structured_total": 11431,
+    "blocks_05_confidence": {
+      "high": 11157,
+      "low": 198,
+      "medium": 76
+    },
+    "structured_field_coverage": {
+      "habit_stem_root": {
+        "count": 11078,
+        "pct": 96.91
+      },
+      "leaves": {
+        "count": 11005,
+        "pct": 96.27
+      },
+      "reproduction": {
+        "count": 11082,
+        "pct": 96.95
+      },
+      "phenology": {
+        "count": 4538,
+        "pct": 39.7
+      },
+      "distribution": {
+        "count": 10626,
+        "pct": 92.96
+      },
+      "value": {
+        "count": 2750,
+        "pct": 24.06
+      },
+      "notes": {
+        "count": 975,
+        "pct": 8.53
+      },
+      "distribution_city": {
+        "count": 7618,
+        "pct": 66.64
+      }
+    },
+    "avg_populated_fields_per_species": 5.22,
+    "unique_mapped_provinces_count": 34,
+    "top_15_provinces_by_species_richness": [
+      [
+        "Lâm Đồng",
+        1791
+      ],
+      [
+        "Khánh Hòa",
+        1211
+      ],
+      [
+        "Lào Cai",
+        1034
+      ],
+      [
+        "Đồng Nai",
+        944
+      ],
+      [
+        "Hà Nội",
+        855
+      ],
+      [
+        "Phú Thọ",
+        780
+      ],
+      [
+        "Huế",
+        676
+      ],
+      [
+        "Đà Nẵng",
+        663
+      ],
+      [
+        "Quảng Ngãi",
+        658
+      ],
+      [
+        "Quảng Trị",
+        644
+      ],
+      [
+        "TP. Hồ Chí Minh",
+        573
+      ],
+      [
+        "Lạng Sơn",
+        486
+      ],
+      [
+        "An Giang",
+        481
+      ],
+      [
+        "Đắk Lắk",
+        409
+      ],
+      [
+        "Ninh Bình",
+        400
+      ]
+    ]
+  },
+  "taxonomic_harmonization_and_gbif_gap": {
+    "original_book_open_nomenclature": {
+      "subsp._in_book": 156,
+      "var._in_book": 584,
+      "cf.": 23,
+      "sp./spp.": 23,
+      "aff.": 3
+    },
+    "final_06_total_records": 11293,
+    "distinct_canonical_taxa": 10461,
+    "merged_duplicate_groups_count": 704,
+    "total_book_entries_involved_in_merges": 1536,
+    "net_reduction_from_merges": 832,
+    "nomenclatural_shift_breakdown": {
+      "retained_original_binomial": 6921,
+      "transferred_to_different_genus_synonym": 1913,
+      "changed_epithet_or_infraspecific_same_genus": 2395,
+      "unmatched_in_gbif": 64
+    },
+    "gbif_status_distribution": {
+      "accepted": 11172,
+      "unmatched": 64,
+      "doubtful": 49,
+      "proparte_synonym": 8
+    },
+    "gbif_rank_distribution": {
+      "species": 10743,
+      "subspecies": 188,
+      "variety": 295,
+      "unmatched": 64,
+      "form": 2,
+      "genus": 1
+    },
+    "gbif_confidence_mean": 97.81,
+    "vietnam_gbif_distribution": {
+      "recorded": 8897,
+      "unrecorded": 2396
+    },
+    "vietnam_unrecorded_by_class": {
+      "Magnoliopsida": 1523,
+      "Liliopsida": 599,
+      "Unknown": 154,
+      "Polypodiopsida": 97,
+      "Lycopodiopsida": 12,
+      "Pinopsida": 7,
+      "Gnetopsida": 2,
+      "Ginkgoopsida": 1,
+      "Cycadopsida": 1
+    },
+    "vietnam_recorded_by_class": {
+      "Magnoliopsida": 5925,
+      "Liliopsida": 1879,
+      "Polypodiopsida": 598,
+      "Unknown": 397,
+      "Lycopodiopsida": 43,
+      "Pinopsida": 39,
+      "Cycadopsida": 10,
+      "Gnetopsida": 6
+    },
+    "vietnam_unrecorded_top15_families": [
+      [
+        "Unknown",
+        153
+      ],
+      [
+        "Orchidaceae",
+        150
+      ],
+      [
+        "Fabaceae",
+        144
+      ],
+      [
+        "Poaceae",
+        141
+      ],
+      [
+        "Asteraceae",
+        105
+      ],
+      [
+        "Cyperaceae",
+        89
+      ],
+      [
+        "Rubiaceae",
+        80
+      ],
+      [
+        "Lamiaceae",
+        54
+      ],
+      [
+        "Euphorbiaceae",
+        53
+      ],
+      [
+        "Apocynaceae",
+        49
+      ],
+      [
+        "Rosaceae",
+        45
+      ],
+      [
+        "Lauraceae",
+        42
+      ],
+      [
+        "Acanthaceae",
+        42
+      ],
+      [
+        "Phyllanthaceae",
+        37
+      ],
+      [
+        "Vitaceae",
+        37
+      ]
+    ],
+    "wikipedia_description_lang": {
+      "vie": 6924,
+      "none": 4057,
+      "eng": 312
+    },
+    "media_enrichment": {
+      "total_images": 46337,
+      "records_with_at_least_1_image": 10914,
+      "image_coverage_pct": 96.64,
+      "by_source": {
+        "iNaturalist (Default)": 6472,
+        "Wikipedia": 2610,
+        "iNaturalist (Featured Gallery)": 20792,
+        "GBIF PRESERVED_SPECIMEN": 12792,
+        "GBIF HUMAN_OBSERVATION": 3566,
+        "GBIF LIVING_SPECIMEN": 104,
+        "GBIF MATERIAL_SAMPLE": 1
+      }
+    },
+    "total_synonyms_collected": 83820,
+    "total_common_names_collected": 9234,
+    "enrich_data_hierarchy_files": {
+      "phylum": 1,
+      "class": 8,
+      "order": 74,
+      "family": 307,
+      "genus": 2431,
+      "species": 11293
+    }
+  },
+  "book_page_alignment_improvement": {
+    "total_species_to_match": 11431,
+    "total_ocr_pages": 2873,
+    "baseline_matched_count": 10520,
+    "baseline_missing_count": 911,
+    "baseline_match_rate_pct": 92.03,
+    "false_positive_outliers_fixed": 453,
+    "improved_matched_count": 11418,
+    "improved_missing_count": 13,
+    "improved_match_rate_pct": 99.89,
+    "method_breakdown": {
+      "baseline_canonical": 10067,
+      "window_book_index": 973,
+      "window_description_fuzzy": 172,
+      "bounded_neighbor_interpolation": 109,
+      "window_original_synonym_fuzzy": 97,
+      "unmatched": 13
+    },
+    "runtime_sec": 132.35
+  },
+  "total_runtime_sec": 144.62
+}

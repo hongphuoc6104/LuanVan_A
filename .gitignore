@@ -1,0 +1,20 @@
+# Python / Jupyter / OS
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.DS_Store
+*.swp
+*.swo
+.env
+
+# Tài liệu PDF tham khảo nặng (lưu Google Drive & NotebookLM Docs)
+/Doc*.pdf
+
+# Dữ liệu thô / trung gian / đã làm giàu & repo nhúng nặng (lưu Google Drive)
+/DataAndOther/Data*.json
+/DataAndOther/Data*.jsonl
+/DataAndOther/Data*.txt
+/DataAndOther/Exp03SpeciesWithPagesV2.json
+/DataAndOther/Pipe03Correct04EvalReport.txt
+/DataAndOther/AppDeploy/
