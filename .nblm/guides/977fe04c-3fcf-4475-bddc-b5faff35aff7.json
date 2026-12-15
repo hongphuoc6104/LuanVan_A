@@ -1,0 +1,17 @@
+{
+ "id": "977fe04c-3fcf-4475-bddc-b5faff35aff7",
+ "nb": "3ad16a18-1301-49af-b555-846f655c62d1",
+ "title": "[REF] Report03ProblemExplain - Tổng quan bài toán CCVN",
+ "cached_at": "2026-12-15 13:20 +0700",
+ "guide": {
+  "source_id": "977fe04c-3fcf-4475-bddc-b5faff35aff7",
+  "summary": "The provided document outlines the **problem statement and workflow** of a thesis focused on building an information system for the multi-volume botanical reference work ***Cây cỏ Việt Nam***. It primarily details the complex **post-OCR correction** pipeline, which is designed to convert raw, error-prone optical character recognition outputs into structured, standardized data by utilizing customized dictionaries, n-gram contexts, and phonetic scoring. Furthermore, the text critically examines the **evaluation methodology** used in the original thesis—noting flaws like data leakage—while providing a comprehensive roadmap of **suggested improvements and alternative models**, such as integrating large language models and adopting rigorous 5-fold cross-validation.",
+  "keywords": [
+   "Post-OCR Correction",
+   "Spelling Correction",
+   "Document Processing",
+   "Natural Language",
+   "Error Evaluation"
+  ]
+ }
+}

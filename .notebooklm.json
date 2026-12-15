@@ -1,16 +1,17 @@
 {
   "version": 2,
-  "project": "CayCoVietNam-PostOCR",
+  "project": "CayCoVietNam-Nac1-OCR",
+  "toolkit_repo": "https://github.com/hongphuoc6104/cache_notebookLM.git",
   "notebooks": {
     "memory": {
-      "id": "88461df6-867f-47dd-8400-128e3ac87d15",
-      "title": "CCVN – Project Memory"
+      "id": "6c52aa3f-84f3-4b1d-99de-7afab5bd35cf",
+      "title": "CCVN-Nac1-OCR – Project Memory"
     },
     "docs": {
-      "id": "2b16496c-94ac-490a-9913-3a74e3747182",
-      "title": "Bài báo luận văn"
+      "id": "3ad16a18-1301-49af-b555-846f655c62d1",
+      "title": "CCVN-Nac1-OCR – Docs & References"
     }
   },
-  "created": "2026-12-14 20:13 +0700",
-  "updated": "2026-12-14 20:27 +0700"
+  "created": "2026-12-15 13:18 +0700",
+  "updated": "2026-12-15 13:18 +0700"
 }

@@ -1,0 +1,17 @@
+{
+ "id": "28c283cf-b096-4644-bba1-96c2a4e1dc4f",
+ "nb": "3ad16a18-1301-49af-b555-846f655c62d1",
+ "title": "[REF] Quy chuẩn Gán nhãn & Đối soát Nấc 1 (Diplomatic Layer)",
+ "cached_at": "2026-12-15 13:21 +0700",
+ "guide": {
+  "source_id": "28c283cf-b096-4644-bba1-96c2a4e1dc4f",
+  "summary": "This document establishes the **foundational guidelines for the first tier of OCR correction** applied to the botanical reference work *Cây cỏ Việt Nam*. Its primary objective is to **maintain absolute consistency among annotators** while strictly separating the initial mechanical text repair from later spelling modernization phases. The instructions mandate that annotators **preserve the author's original stylistic choices**, archaic terminology, regional dialects, and exact scientific measurements without unauthorized paraphrasing or modernizing historical place names. Conversely, operators must **systematically eliminate technical recognition errors**, including broken diacritics, visually confusable characters, and stray punctuation marks. Finally, the framework outlines a **rigorous cross-checking procedure using blind samples** to statistically measure human agreement and finalize a reliable benchmark dataset.",
+  "keywords": [
+   "OCR error correction",
+   "Diplomatic layer standards",
+   "Botanical nomenclature preservation",
+   "Inter-annotator agreement",
+   "Historical place names"
+  ]
+ }
+}

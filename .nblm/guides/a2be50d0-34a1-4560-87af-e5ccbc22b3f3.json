@@ -1,0 +1,17 @@
+{
+ "id": "a2be50d0-34a1-4560-87af-e5ccbc22b3f3",
+ "nb": "3ad16a18-1301-49af-b555-846f655c62d1",
+ "title": "[REF] Tổng hợp Cơ sở Lựa chọn Mô hình OCR từ Tài liệu Tham khảo",
+ "cached_at": "2026-12-15 13:21 +0700",
+ "guide": {
+  "source_id": "a2be50d0-34a1-4560-87af-e5ccbc22b3f3",
+  "summary": "The provided text evaluates various optical character recognition approaches for digitizing historical Vietnamese texts and botanical archives, specifically analyzing why the foundational project initially relied on **Tesseract 4.1.1** alongside intensive image preprocessing. It contrasts traditional pipeline models with modern **two-stage layout recognition frameworks** like PaddleOCR and Surya, while noting that closed multimodal models excel at visual text comprehension whereas open-source vision-language models often suffer from **severe semantic hallucinations**. Ultimately, the document outlines a dual testing strategy that balances **lightweight local engines** against **strictly prompted multimodal models** to preserve the diplomatic fidelity of historical orthography.",
+  "keywords": [
+   "Lựa chọn Mô hình OCR",
+   "Tiếng Việt Cổ",
+   "Tesseract OCR Giới hạn",
+   "Mô hình VLM Đa phương thức",
+   "Chiến lược Thử nghiệm OCR"
+  ]
+ }
+}

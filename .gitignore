@@ -18,3 +18,9 @@ __pycache__/
 /DataAndOther/Exp03SpeciesWithPagesV2.json
 /DataAndOther/Pipe03Correct04EvalReport.txt
 /DataAndOther/AppDeploy/
+
+# NotebookLM toolkit & runtime cache
+.nblm/toolkit/
+.nblm/.lock
+.nblm/query_cache.json
+.nblm/outbox.jsonl

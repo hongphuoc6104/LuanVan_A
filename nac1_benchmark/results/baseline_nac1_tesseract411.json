@@ -1,0 +1,531 @@
+{
+  "seed": 42,
+  "baseline_1B": {
+    "model_name": "Baseline_1B_Tesseract411_Frozen494",
+    "overall": {
+      "n_samples": 494,
+      "micro_wer_pct": 16.2,
+      "micro_cer_pct": 3.13,
+      "macro_wer_pct": 16.18,
+      "macro_cer_pct": 3.15,
+      "cmer_pct": 3.13,
+      "semcer_pct": 2.02,
+      "total_entities": 8108,
+      "preserved_entities": 8043,
+      "entity_preservation_pct": 99.2,
+      "compound_stickiness_preservation_pct": 52.84,
+      "unwanted_compound_split_rate_pct": 27.66,
+      "total_diplomatic_compounds": 6295,
+      "preserved_sticky_compounds": 3326,
+      "unwanted_split_compounds": 1741
+    },
+    "by_volume": {
+      "Vol1 (1-4175)": {
+        "n_samples": 203,
+        "micro_cer_pct": 2.54,
+        "micro_wer_pct": 13.53,
+        "macro_cer_pct": 2.48,
+        "macro_wer_pct": 13.52,
+        "entity_preservation_pct": 99.15,
+        "compound_stickiness_preservation_pct": 59.63,
+        "unwanted_compound_split_rate_pct": 25.06
+      },
+      "Vol2 (4176-8158)": {
+        "n_samples": 199,
+        "micro_cer_pct": 3.4,
+        "micro_wer_pct": 17.61,
+        "macro_cer_pct": 3.51,
+        "macro_wer_pct": 17.74,
+        "entity_preservation_pct": 99.39,
+        "compound_stickiness_preservation_pct": 49.12,
+        "unwanted_compound_split_rate_pct": 30.36
+      },
+      "Vol3 (8159+)": {
+        "n_samples": 92,
+        "micro_cer_pct": 3.81,
+        "micro_wer_pct": 18.75,
+        "macro_cer_pct": 3.82,
+        "macro_wer_pct": 18.66,
+        "entity_preservation_pct": 98.86,
+        "compound_stickiness_preservation_pct": 45.6,
+        "unwanted_compound_split_rate_pct": 27.55
+      }
+    },
+    "error_taxonomy": {
+      "total_truth_words": 45190,
+      "total_truth_chars": 227225,
+      "total_error_words": 7321,
+      "word_error_taxonomy_counts": {
+        "2_visual_char_confusion": 2924,
+        "3_whitespace_split_or_merge": 2389,
+        "1_diacritic_or_tone": 2006,
+        "4_junk_or_symbol_noise": 2
+      },
+      "char_edit_ops_counts": {
+        "delete": 3053,
+        "replace": 3163,
+        "insert": 893
+      },
+      "top_char_confusions": [
+        {
+          "pred_char": "u",
+          "truth_char": "ụ",
+          "count": 170
+        },
+        {
+          "pred_char": "ế",
+          "truth_char": "ể",
+          "count": 112
+        },
+        {
+          "pred_char": "đ",
+          "truth_char": "d",
+          "count": 88
+        },
+        {
+          "pred_char": "d",
+          "truth_char": "đ",
+          "count": 85
+        },
+        {
+          "pred_char": "à",
+          "truth_char": "ả",
+          "count": 81
+        },
+        {
+          "pred_char": "i",
+          "truth_char": "ì",
+          "count": 74
+        },
+        {
+          "pred_char": "ă",
+          "truth_char": "ắ",
+          "count": 55
+        },
+        {
+          "pred_char": "â",
+          "truth_char": "ã",
+          "count": 51
+        },
+        {
+          "pred_char": "ô",
+          "truth_char": "ỏ",
+          "count": 45
+        },
+        {
+          "pred_char": "u",
+          "truth_char": "ù",
+          "count": 45
+        },
+        {
+          "pred_char": "ậ",
+          "truth_char": "ặ",
+          "count": 43
+        },
+        {
+          "pred_char": "à",
+          "truth_char": "á",
+          "count": 42
+        },
+        {
+          "pred_char": "ă",
+          "truth_char": "ã",
+          "count": 42
+        },
+        {
+          "pred_char": "u",
+          "truth_char": "ư",
+          "count": 38
+        },
+        {
+          "pred_char": "ù",
+          "truth_char": "ủ",
+          "count": 33
+        }
+      ]
+    },
+    "unwanted_split_examples": [
+      {
+        "sample_idx": 0,
+        "truth_sticky": "thaythế",
+        "pred_spaced": "thay thế"
+      },
+      {
+        "sample_idx": 0,
+        "truth_sticky": "vikhuẩn",
+        "pred_spaced": "vi khuẩn"
+      },
+      {
+        "sample_idx": 2,
+        "truth_sticky": "cầmmáu",
+        "pred_spaced": "cầm máu"
+      },
+      {
+        "sample_idx": 4,
+        "truth_sticky": "gânphụ",
+        "pred_spaced": "gân phụ"
+      },
+      {
+        "sample_idx": 5,
+        "truth_sticky": "khắpcùng",
+        "pred_spaced": "khắp cùng"
+      },
+      {
+        "sample_idx": 6,
+        "truth_sticky": "hìnhquạt",
+        "pred_spaced": "hình quạt"
+      },
+      {
+        "sample_idx": 6,
+        "truth_sticky": "hìnhthận",
+        "pred_spaced": "hình thận"
+      },
+      {
+        "sample_idx": 6,
+        "truth_sticky": "lợitiểu",
+        "pred_spaced": "lợi tiểu"
+      },
+      {
+        "sample_idx": 7,
+        "truth_sticky": "nâuđen",
+        "pred_spaced": "nâu đen"
+      },
+      {
+        "sample_idx": 7,
+        "truth_sticky": "bấtxứng",
+        "pred_spaced": "bất xứng"
+      },
+      {
+        "sample_idx": 9,
+        "truth_sticky": "lụcđậm",
+        "pred_spaced": "lục đậm"
+      },
+      {
+        "sample_idx": 9,
+        "truth_sticky": "gânphụ",
+        "pred_spaced": "gân phụ"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "tròndài",
+        "pred_spaced": "tròn dài"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "thondài",
+        "pred_spaced": "thon dài"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "gânphụ",
+        "pred_spaced": "gân phụ"
+      }
+    ],
+    "block_extraction_yield": {
+      "gt_index_coverage_pct": 100.0,
+      "matched_gt_samples": 494,
+      "total_gt_samples": 494
+    },
+    "acceptance_gate": {
+      "thresholds": {
+        "micro_cer_pass_lt": 1.5,
+        "micro_cer_excellent_lt": 1.0,
+        "micro_wer_pass_lt": 8.0,
+        "micro_wer_excellent_lt": 5.0,
+        "entity_pres_pass_ge": 98.0,
+        "block_yield_pass_ge": 99.5,
+        "unwanted_split_pass_le": 1.0
+      },
+      "checks": {
+        "1_micro_cer_lt_1_50": false,
+        "2_micro_wer_lt_8_00": false,
+        "3_entity_preservation_ge_98_00": true,
+        "4_block_yield_ge_99_50": true,
+        "5_unwanted_compound_split_le_1_00": false
+      },
+      "all_passed": false
+    }
+  },
+  "baseline_1A": {
+    "model_name": "Baseline_1A_Tesseract411_PageLevelPipe02",
+    "overall": {
+      "n_samples": 368,
+      "micro_wer_pct": 40.56,
+      "micro_cer_pct": 21.55,
+      "macro_wer_pct": 40.01,
+      "macro_cer_pct": 21.2,
+      "cmer_pct": 21.55,
+      "semcer_pct": 18.56,
+      "total_entities": 6001,
+      "preserved_entities": 4903,
+      "entity_preservation_pct": 81.7,
+      "compound_stickiness_preservation_pct": 42.66,
+      "unwanted_compound_split_rate_pct": 11.24,
+      "total_diplomatic_compounds": 4716,
+      "preserved_sticky_compounds": 2012,
+      "unwanted_split_compounds": 530
+    },
+    "by_volume": {
+      "Vol1 (1-4175)": {
+        "n_samples": 175,
+        "micro_cer_pct": 16.15,
+        "micro_wer_pct": 31.98,
+        "macro_cer_pct": 16.17,
+        "macro_wer_pct": 31.96,
+        "entity_preservation_pct": 86.23,
+        "compound_stickiness_preservation_pct": 47.1,
+        "unwanted_compound_split_rate_pct": 12.8
+      },
+      "Vol2 (4176-8158)": {
+        "n_samples": 134,
+        "micro_cer_pct": 28.99,
+        "micro_wer_pct": 49.7,
+        "macro_cer_pct": 28.5,
+        "macro_wer_pct": 48.97,
+        "entity_preservation_pct": 77.7,
+        "compound_stickiness_preservation_pct": 38.51,
+        "unwanted_compound_split_rate_pct": 10.78
+      },
+      "Vol3 (8159+)": {
+        "n_samples": 59,
+        "micro_cer_pct": 19.46,
+        "micro_wer_pct": 43.46,
+        "macro_cer_pct": 19.52,
+        "macro_wer_pct": 43.51,
+        "entity_preservation_pct": 78.03,
+        "compound_stickiness_preservation_pct": 39.13,
+        "unwanted_compound_split_rate_pct": 7.61
+      }
+    },
+    "error_taxonomy": {
+      "total_truth_words": 33616,
+      "total_truth_chars": 169103,
+      "total_error_words": 13635,
+      "word_error_taxonomy_counts": {
+        "2_visual_char_confusion": 6474,
+        "1_diacritic_or_tone": 1784,
+        "3_whitespace_split_or_merge": 5046,
+        "4_junk_or_symbol_noise": 331
+      },
+      "char_edit_ops_counts": {
+        "replace": 10578,
+        "insert": 9566,
+        "delete": 16290
+      },
+      "top_char_confusions": [
+        {
+          "pred_char": "đ",
+          "truth_char": "d",
+          "count": 210
+        },
+        {
+          "pred_char": ":",
+          "truth_char": ";",
+          "count": 163
+        },
+        {
+          "pred_char": "u",
+          "truth_char": "ụ",
+          "count": 162
+        },
+        {
+          "pred_char": "-",
+          "truth_char": " ",
+          "count": 144
+        },
+        {
+          "pred_char": ";",
+          "truth_char": ",",
+          "count": 144
+        },
+        {
+          "pred_char": "d",
+          "truth_char": "đ",
+          "count": 142
+        },
+        {
+          "pred_char": "u",
+          "truth_char": "ư",
+          "count": 117
+        },
+        {
+          "pred_char": "ỏ",
+          "truth_char": "ở",
+          "count": 98
+        },
+        {
+          "pred_char": "ú",
+          "truth_char": "ứ",
+          "count": 92
+        },
+        {
+          "pred_char": ",",
+          "truth_char": ";",
+          "count": 85
+        },
+        {
+          "pred_char": ".",
+          "truth_char": ",",
+          "count": 78
+        },
+        {
+          "pred_char": ",",
+          "truth_char": ".",
+          "count": 73
+        },
+        {
+          "pred_char": "ù",
+          "truth_char": "ừ",
+          "count": 68
+        },
+        {
+          "pred_char": "i",
+          "truth_char": "ì",
+          "count": 60
+        },
+        {
+          "pred_char": "m",
+          "truth_char": "n",
+          "count": 55
+        }
+      ]
+    },
+    "unwanted_split_examples": [
+      {
+        "sample_idx": 2,
+        "truth_sticky": "cầmmáu",
+        "pred_spaced": "cầm máu"
+      },
+      {
+        "sample_idx": 4,
+        "truth_sticky": "gânphụ",
+        "pred_spaced": "gân phụ"
+      },
+      {
+        "sample_idx": 5,
+        "truth_sticky": "hìnhtim",
+        "pred_spaced": "hình tim"
+      },
+      {
+        "sample_idx": 6,
+        "truth_sticky": "hìnhquạt",
+        "pred_spaced": "hình quạt"
+      },
+      {
+        "sample_idx": 6,
+        "truth_sticky": "hìnhthận",
+        "pred_spaced": "hình thận"
+      },
+      {
+        "sample_idx": 7,
+        "truth_sticky": "nâuđen",
+        "pred_spaced": "nâu đen"
+      },
+      {
+        "sample_idx": 9,
+        "truth_sticky": "lụcđậm",
+        "pred_spaced": "lục đậm"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "tròndài",
+        "pred_spaced": "tròn dài"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "thondài",
+        "pred_spaced": "thon dài"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "gânphụ",
+        "pred_spaced": "gân phụ"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "hìnhsao",
+        "pred_spaced": "hình sao"
+      },
+      {
+        "sample_idx": 12,
+        "truth_sticky": "nâuđỏ",
+        "pred_spaced": "nâu đỏ"
+      },
+      {
+        "sample_idx": 13,
+        "truth_sticky": "thonhẹp",
+        "pred_spaced": "thon hẹp"
+      },
+      {
+        "sample_idx": 13,
+        "truth_sticky": "đầunhọn",
+        "pred_spaced": "đầu nhọn"
+      },
+      {
+        "sample_idx": 13,
+        "truth_sticky": "hìnhsao",
+        "pred_spaced": "hình sao"
+      }
+    ],
+    "block_extraction_yield": {
+      "input_pages_count": 2873,
+      "raw_regex_matches": 9436,
+      "parsed_blocks_count": 9436,
+      "blocks_with_nonempty_desc_vi": 9245,
+      "separator_distribution": {
+        "double_dot": 4344,
+        "last_period": 3785,
+        "none": 1307
+      },
+      "confidence_distribution": {
+        "high": 3630,
+        "medium": 3785,
+        "low": 2021
+      },
+      "matched_gt_samples": 368,
+      "total_gt_samples": 494,
+      "gt_index_coverage_pct": 74.49
+    },
+    "acceptance_gate": {
+      "thresholds": {
+        "micro_cer_pass_lt": 1.5,
+        "micro_cer_excellent_lt": 1.0,
+        "micro_wer_pass_lt": 8.0,
+        "micro_wer_excellent_lt": 5.0,
+        "entity_pres_pass_ge": 98.0,
+        "block_yield_pass_ge": 99.5,
+        "unwanted_split_pass_le": 1.0
+      },
+      "checks": {
+        "1_micro_cer_lt_1_50": false,
+        "2_micro_wer_lt_8_00": false,
+        "3_entity_preservation_ge_98_00": false,
+        "4_block_yield_ge_99_50": false,
+        "5_unwanted_compound_split_le_1_00": false
+      },
+      "all_passed": false
+    }
+  },
+  "pipe02_full_corpus_stats": {
+    "input_pages_count": 2873,
+    "raw_regex_matches": 9436,
+    "parsed_blocks_count": 9436,
+    "blocks_with_nonempty_desc_vi": 9245,
+    "separator_distribution": {
+      "double_dot": 4344,
+      "last_period": 3785,
+      "none": 1307
+    },
+    "confidence_distribution": {
+      "high": 3630,
+      "medium": 3785,
+      "low": 2021
+    }
+  },
+  "gt_manifest_stats": {
+    "total_gt_samples": 494,
+    "mapped_with_page": 493,
+    "missing_page": 1,
+    "unique_pages_needed": 486
+  }
+}
